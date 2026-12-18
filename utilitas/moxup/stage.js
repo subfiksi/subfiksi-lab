@@ -8,6 +8,8 @@ import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 import { analyze, SLICES } from './analyze.js';
 import { buildBox } from './boxes.js';
 import { buildContainer } from './containers.js';
+import { buildBanner } from './banners.js';
+import { buildK3Sign } from './k3Signs.js';
 import { getSurfaceTexture } from './textures.js';
 import { annotateShirt, annotatePolo, annotateHoodie, annotateKemeja } from './shirt.js';
 
@@ -347,6 +349,8 @@ let product = null, model = null, info = null;
 async function rawParts(m) {
   if (m.box) return buildBox(m.box);
   if (m.container) return buildContainer(m.container);
+  if (m.banner) return buildBanner(m.banner);
+  if (m.k3) return buildK3Sign(m.k3);
   if (m.shape) { // a profile spun around the axis, in any unit
     return Object.entries(m.shape).map(([name, pts]) => ({
       name, g: new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), 96),
@@ -392,22 +396,23 @@ async function build(m) {
       new THREE.Vector3(x0, y0, z0).applyMatrix4(M),
       new THREE.Vector3(x1, y1, z1).applyMatrix4(M),
     );
+    const parts = raw.map((p) => {
+      const g = p.g.applyMatrix4(M);
+      const part = isPart(p.name);
+      if (m.id === 'tshirt') annotateShirt(g);
+      else if (m.id === 'polo' && !part) annotatePolo(g, p.name, box);
+      else if (m.id === 'hoodie' && !part) annotateHoodie(g);
+      else if ((m.id === 'kemeja' || m.id === 'kemeja-lapangan') && !part) annotateKemeja(g, p.node, box);
+      if (!part && m.file && !m.keepUvY && g.attributes.uv) {
+        // glTF UVs start top-left (v=0 top); CanvasTexture has flipY=true (v=1 top)
+        const uv = g.attributes.uv;
+        for (let i = 0; i < uv.count; i++) uv.setY(i, 1 - uv.getY(i));
+        uv.needsUpdate = true;
+      }
+      return { name: p.name, node: p.node, part, g };
+    });
     return {
-      parts: raw.map((p) => {
-        const g = p.g.applyMatrix4(M);
-        const part = isPart(p.name);
-        if (m.id === 'tshirt') annotateShirt(g);
-        else if (m.id === 'polo' && !part) annotatePolo(g, p.name, box);
-        else if (m.id === 'hoodie' && !part) annotateHoodie(g);
-        else if ((m.id === 'kemeja' || m.id === 'kemeja-lapangan') && !part) annotateKemeja(g, p.node, box);
-        if (!part && m.file && !m.keepUvY && g.attributes.uv) {
-          // glTF UVs start top-left (v=0 top); CanvasTexture has flipY=true (v=1 top)
-          const uv = g.attributes.uv;
-          for (let i = 0; i < uv.count; i++) uv.setY(i, 1 - uv.getY(i));
-          uv.needsUpdate = true;
-        }
-        return { name: p.name, node: p.node, part, g };
-      }),
+      parts,
       R: 1,
       prof: new Float32Array(SLICES),
       H: dy * s,
@@ -481,7 +486,7 @@ function meshesOf(p, bodyMat, matOf) {
 }
 
 // Puts a preloaded product on stage and sizes the print canvas for it.
-export function showProduct(m) {
+export function showProduct(m, opts = {}) {
   const p = ready.get(m.id);
   if (product) scene.remove(product);
   model = m;
@@ -501,15 +506,18 @@ export function showProduct(m) {
       bandY0: b0, bandY1: b1,
     };
   } else if (m.mode === 'uv') {
-    const w = Math.min(2048, tex);
+    const longSide = Math.min(4096, tex);
+    const aspect = (m.banner || m.k3) && m.widthCm && m.realCm ? m.widthCm / m.realCm : 1;
+    const w = aspect >= 1 ? longSide : Math.max(64, Math.round(longSide * aspect));
+    const h = aspect >= 1 ? Math.max(64, Math.round(longSide / aspect)) : longSide;
     const safe = m.safe || { x: 0.5, y: 0.5, w: 0.5, h: 0.5, y0: 0, y1: 1 };
     area = {
-      w, h: w, unit: w * 0.5, wrap: false,
-      safeW: safe.w * w, safeH: safe.h * w, midX: safe.x, midY: safe.y,
+      w, h, unit: Math.max(w, h) * 0.5, wrap: false,
+      safeW: safe.w * w, safeH: safe.h * h, midX: safe.x, midY: safe.y,
       bandY0: safe.y0 ?? 0, bandY1: safe.y1 ?? 1,
     };
   } else {
-    const w = Math.min(2048, tex);
+    const w = Math.min(4096, tex);
     area = { w, h: w, unit: w / (2 * p.R), wrap: false, safeW: w * 0.5, safeH: w * 0.5, midY: 0.5 };
   }
   printCanvas.width = area.w;
@@ -533,8 +541,12 @@ export function showProduct(m) {
   ground.position.y = p.floor;
   blob.position.y = p.floor + 0.002;
   if (S) setScene(S);
-  const [az, el] = m.view || (m.mode === 'cyl' ? [0, 12] : [0, 52]);
-  setView(az, el);
+  if (!opts.keepView) {
+    const [az, el] = m.view || (m.mode === 'cyl' ? [0, 12] : [0, 52]);
+    setView(az, el);
+  } else {
+    requestRender();
+  }
 }
 
 export function artChanged() {
@@ -604,7 +616,17 @@ export function setPhoto(image) {
   applyBackground();
   requestRender();
 }
+export function clearPhoto() {
+  photoTex?.dispose();
+  photoTex = null;
+  if (S?.bg === 'photo') {
+    S.bg = 'solid';
+    applyBackground();
+  }
+  requestRender();
+}
 export const hasPhoto = () => !!photoTex;
+export const getPhotoImage = () => photoTex?.image || null;
 
 function applyBackground() {
   if (!S) return;
@@ -762,17 +784,67 @@ export function pick(clientX, clientY) {
 }
 
 // ---------- export ----------
-// Renders a w x h picture and resolves to its Blob. The on-screen view is put back right after.
-export function snapshot(w, h, mime, quality, transparent) {
+export function snapshotCanvas(w, h, pose = null) {
   const pr = renderer.getPixelRatio(), bg = scene.background;
+  const prevPos = pose ? camera.position.clone() : null;
+  const prevTarget = pose ? controls.target.clone() : null;
   renderer.setPixelRatio(1);
   renderer.setSize(w, h, false);
   frame(w, h);
+  if (pose) {
+    const az = rad(pose.az), el = rad(pose.el);
+    const d = fitDistance() * (pose.dist || 1);
+    camera.position.set(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)).multiplyScalar(d);
+    controls.target.set(0, 0, 0);
+    camera.lookAt(0, 0, 0);
+  }
+  if (!bg) scene.background = solid.set('#ffffff');
+  hooks.beforeRender?.();
+  renderer.render(scene, camera);
+  const out = document.createElement('canvas');
+  out.width = w;
+  out.height = h;
+  out.getContext('2d').drawImage(canvas, 0, 0, w, h);
+  if (pose) {
+    camera.position.copy(prevPos);
+    controls.target.copy(prevTarget);
+    camera.lookAt(controls.target);
+  }
+  scene.background = bg;
+  if (S) applyBackground();
+  renderer.setPixelRatio(pr);
+  renderer.setSize(frameW, frameH, false);
+  frame(frameW, frameH);
+  renderer.render(scene, camera);
+  return out;
+}
+
+// Renders a w x h picture and resolves to its Blob. The on-screen view is put back right after.
+// Optional `pose = { az, el }` frames a preset camera angle at `w x h` without moving the user's live camera.
+export function snapshot(w, h, mime, quality, transparent, pose = null) {
+  const pr = renderer.getPixelRatio(), bg = scene.background;
+  const prevPos = pose ? camera.position.clone() : null;
+  const prevTarget = pose ? controls.target.clone() : null;
+  renderer.setPixelRatio(1);
+  renderer.setSize(w, h, false);
+  frame(w, h);
+  if (pose) {
+    const az = rad(pose.az), el = rad(pose.el);
+    const d = fitDistance() * (pose.dist || 1);
+    camera.position.set(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)).multiplyScalar(d);
+    controls.target.set(0, 0, 0);
+    camera.lookAt(0, 0, 0);
+  }
   if (transparent) scene.background = null;
   else if (!bg) scene.background = solid.set('#ffffff'); // formats without transparency get white
   hooks.beforeRender?.();
   renderer.render(scene, camera);
   const done = new Promise((resolve) => canvas.toBlob(resolve, mime, quality));
+  if (pose) {
+    camera.position.copy(prevPos);
+    controls.target.copy(prevTarget);
+    camera.lookAt(controls.target);
+  }
   scene.background = bg;
   if (S) applyBackground();
   renderer.setPixelRatio(pr);

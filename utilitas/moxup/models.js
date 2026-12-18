@@ -141,6 +141,147 @@ export const MODELS = [
     credit: 'Box kemasan tinggi ber-bevel dibuat oleh MOXUP',
   },
 
+  // --- BOOTH & TENDA ---
+  {
+    id: 'tenda-piramid-3x3', cat: 'booth', name: 'Tenda Piramid 3×3', file: 'models/tenda_piramid_3x3.glb', mode: 'uv', keepUvY: true, realCm: 300, finish: 'terpal', texture: 'tarpaulin',
+    parts: {
+      atap_depan:    { label: 'Atap Depan',    color: '#ffffff' },
+      atap_kanan:    { label: 'Atap Kanan',    color: '#ffffff' },
+      atap_belakang: { label: 'Atap Belakang', color: '#ffffff' },
+      atap_kiri:     { label: 'Atap Kiri',     color: '#ffffff' },
+      poni_depan:    { label: 'Poni Depan',    color: '#d92626' },
+      poni_kanan:    { label: 'Poni Kanan',    color: '#d92626' },
+      poni_belakang: { label: 'Poni Belakang', color: '#d92626' },
+      poni_kiri:     { label: 'Poni Kiri',     color: '#d92626' },
+      sarung_tiang:  { label: 'Sarung Tiang',  color: '#d92626', roughness: 0.72 },
+      rangka:        { label: 'Rangka Tiang',  color: '#d2d6dc', metal: 0.75, roughness: 0.34 },
+    },
+    safe: { x: 0.5, y: 0.25, w: 0.36, h: 0.18, y0: 0.0, y1: 1.0 },
+    places: [
+      { label: 'Atap Depan',    x: 0.5,   y: 0.26,  az: 0,   el: 26 },
+      { label: 'Poni Depan',    x: 0.5,   y: 0.042, az: 0,   el: 10 },
+      { label: 'Atap Kanan',    x: 0.74,  y: 0.5,   az: 90,  el: 26 },
+      { label: 'Poni Kanan',    x: 0.958, y: 0.5,   az: 90,  el: 10 },
+      { label: 'Atap Belakang', x: 0.5,   y: 0.74,  az: 180, el: 26 },
+      { label: 'Poni Belakang', x: 0.5,   y: 0.958, az: 180, el: 10 },
+      { label: 'Atap Kiri',     x: 0.26,  y: 0.5,   az: -90, el: 26 },
+      { label: 'Poni Kiri',     x: 0.042, y: 0.5,   az: -90, el: 10 },
+    ],
+    view: [-28, 18],
+    credit: 'Tenda Piramid 3×3 m (pola bentang 360×360 cm) dibuat oleh MOXUP',
+  },
+  {
+    id: 'umbul-umbul', cat: 'booth', name: 'Umbul-umbul', mode: 'uv', realCm: 300, widthCm: 80, finish: 'fabric', texture: 'fabric',
+    banner: { shape: 'lengkung', lengthCm: 300, widthCm: 80, doubleSide: 'same', wind: true },
+    parts: {
+      tiang: { label: 'Tiang', color: '#cbd5e1', metal: 0.72, roughness: 0.32 },
+      tali:  { label: 'Tali pengikat', color: '#e2e8f0', roughness: 0.78 },
+    },
+    safe: { x: 0.46, y: 0.48, w: 0.68, h: 0.76, y0: 0.04, y1: 0.94 },
+    places: [
+      { label: 'Tengah', x: 0.46, y: 0.50, az: 0, el: 8 },
+      { label: 'Atas',   x: 0.44, y: 0.76, az: 0, el: 10 },
+      { label: 'Bawah',  x: 0.48, y: 0.22, az: 0, el: 6 },
+      { label: 'Belakang', x: 0.46, y: 0.50, az: 180, el: 8 },
+    ],
+    view: [-16, 8],
+    credit: 'Umbul-umbul Full Printing dibuat oleh MOXUP',
+  },
+  {
+    id: 'spanduk-ring', cat: 'booth', name: 'Spanduk Ring', mode: 'uv', realCm: 100, widthCm: 300, finish: 'terpal', texture: 'tarpaulin',
+    k3: { shape: 'spanduk', spandukKey: '100x300', eyelets: 'auto' },
+    parts: {
+      ring:     { label: 'Ring mata ayam', color: '#e2e8f0', metal: 0.90, roughness: 0.22 },
+      belakang: { label: 'Sisi belakang terpal', color: '#f1f5f9', roughness: 0.65 },
+    },
+    safe: { x: 0.5, y: 0.5, w: 0.88, h: 0.78, y0: 0.08, y1: 0.92 },
+    places: [
+      { label: 'Tengah', x: 0.5,  y: 0.5, az: 0,  el: 4 },
+      { label: 'Kiri',   x: 0.22, y: 0.5, az: 0,  el: 4 },
+      { label: 'Kanan',  x: 0.78, y: 0.5, az: 0,  el: 4 },
+    ],
+    view: [0, 4],
+    credit: 'Spanduk Vinyl Flexi Mata Ayam dibuat oleh MOXUP',
+  },
+
+  // --- K3 & RAMBU ---
+  {
+    id: 'k3-plang', cat: 'k3', name: 'Papan K3 / Titik Kumpul', mode: 'uv', realCm: 90, widthCm: 60, finish: 'satin', texture: 'plastic',
+    k3: { shape: 'plang', sizeKey: '60x90', orient: 'portrait', mount: 'single', poleCm: 180, poleStyle: 'round' },
+    parts: {
+      tiang: { label: 'Tiang penyangga', color: '#cbd5e1', metal: 0.78, roughness: 0.30 },
+      plat:  { label: 'Pelat ACP / Belakang', color: '#94a3b8', metal: 0.62, roughness: 0.38 },
+    },
+    safe: { x: 0.5, y: 0.5, w: 0.84, h: 0.84, y0: 0.04, y1: 0.96 },
+    places: [
+      { label: 'Depan',    x: 0.5, y: 0.5, az: 0,  el: 6 },
+      { label: 'Serong',   x: 0.5, y: 0.5, az: -22, el: 8 },
+      { label: 'Belakang', x: 0.5, y: 0.5, az: 180, el: 6 },
+    ],
+    view: [-18, 8],
+    credit: 'Papan Rambu K3 & Titik Kumpul (ACP) dibuat oleh MOXUP',
+  },
+  {
+    id: 'k3-segitiga', cat: 'k3', name: 'Rambu Segitiga K3', mode: 'uv', realCm: 52, widthCm: 60, finish: 'satin', texture: 'plastic',
+    k3: { shape: 'segitiga', sizeCm: 60, mount: 'single', poleCm: 180, poleStyle: 'round' },
+    parts: {
+      tiang: { label: 'Tiang penyangga', color: '#cbd5e1', metal: 0.78, roughness: 0.30 },
+      plat:  { label: 'Pelat Aluminium', color: '#94a3b8', metal: 0.65, roughness: 0.36 },
+    },
+    safe: { x: 0.5, y: 0.62, w: 0.56, h: 0.48, y0: 0.20, y1: 0.92 },
+    places: [
+      { label: 'Depan',  x: 0.5, y: 0.62, az: 0,   el: 6 },
+      { label: 'Serong', x: 0.5, y: 0.62, az: -22, el: 8 },
+    ],
+    view: [-16, 8],
+    credit: 'Rambu Segitiga Peringatan K3 (ISO 7010) dibuat oleh MOXUP',
+  },
+  {
+    id: 'k3-bulat', cat: 'k3', name: 'Rambu Bulat K3', mode: 'uv', realCm: 60, widthCm: 60, finish: 'satin', texture: 'plastic',
+    k3: { shape: 'bulat', sizeCm: 60, mount: 'single', poleCm: 180, poleStyle: 'round' },
+    parts: {
+      tiang: { label: 'Tiang penyangga', color: '#cbd5e1', metal: 0.78, roughness: 0.30 },
+      plat:  { label: 'Pelat Aluminium', color: '#94a3b8', metal: 0.65, roughness: 0.36 },
+    },
+    safe: { x: 0.5, y: 0.5, w: 0.68, h: 0.68, y0: 0.12, y1: 0.88 },
+    places: [
+      { label: 'Depan',  x: 0.5, y: 0.5, az: 0,   el: 6 },
+      { label: 'Serong', x: 0.5, y: 0.5, az: -22, el: 8 },
+    ],
+    view: [-16, 8],
+    credit: 'Rambu Bulat Wajib / Larangan K3 (ISO 7010) dibuat oleh MOXUP',
+  },
+  {
+    id: 'k3-aframe', cat: 'k3', name: 'Papan Lipat A-Frame', mode: 'uv', realCm: 60, widthCm: 30, finish: 'satin', texture: 'plastic',
+    k3: { shape: 'aframe', aframeKey: '30x60', doubleSide: 'same' },
+    parts: {
+      rangka: { label: 'Rangka A-Frame', color: '#f7d117', roughness: 0.38 },
+    },
+    safe: { x: 0.5, y: 0.5, w: 0.84, h: 0.84, y0: 0.06, y1: 0.94 },
+    places: [
+      { label: 'Depan',    x: 0.5, y: 0.5, az: 0,   el: 12 },
+      { label: 'Serong',   x: 0.5, y: 0.5, az: -28, el: 14 },
+      { label: 'Belakang', x: 0.5, y: 0.5, az: 180, el: 12 },
+    ],
+    view: [-24, 14],
+    credit: 'Papan Lantai Lipat A-Frame K3 dibuat oleh MOXUP',
+  },
+  {
+    id: 'k3-bendera', cat: 'k3', name: 'Bendera K3 Resmi', mode: 'uv', realCm: 90, widthCm: 135, finish: 'fabric', texture: 'fabric',
+    k3: { shape: 'bendera', flagKey: '90x135', doubleSide: 'same', mount: 'single', wind: true },
+    parts: {
+      tiang: { label: 'Tiang bendera', color: '#e2e8f0', metal: 0.85, roughness: 0.25 },
+      tali:  { label: 'Ring pengikat', color: '#cbd5e1', metal: 0.72, roughness: 0.32 },
+    },
+    safe: { x: 0.5, y: 0.5, w: 0.78, h: 0.78, y0: 0.08, y1: 0.92 },
+    places: [
+      { label: 'Depan',    x: 0.5, y: 0.5, az: 0,   el: 6 },
+      { label: 'Belakang', x: 0.5, y: 0.5, az: 180, el: 6 },
+    ],
+    view: [-16, 8],
+    credit: 'Bendera K3 (SK Menaker No. 1135/1987) dibuat oleh MOXUP',
+  },
+
   // --- BAJU ---
   {
     id: 'tshirt', cat: 'apparel', name: 'T-Shirt', file: 'models/shirt_baked.glb', mode: 'uv', realCm: 70, finish: 'fabric', texture: 'fabric',

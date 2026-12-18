@@ -60,6 +60,108 @@ function makeTexture(kind) {
         h = weave * 0.72 + slub * 0.18 + lint * 0.10;
         grain = 0.35 + weave * 0.35 + slub * 0.18 + lint * 0.12;
         rough = 0.45 + (1 - weave) * 0.35 + lint * 0.20;
+      } else if (kind === 'tarpaulin') {
+        // PVC coated ripstop tarpaulin: subtle scrim grid + polymer sheen
+        const freq = 18;
+        const lx = Math.abs(((u * freq) % 1) - 0.5) * 2;
+        const ly = Math.abs(((v * freq) % 1) - 0.5) * 2;
+        const scrim = Math.max(Math.pow(lx, 6), Math.pow(ly, 6));
+        const wave = smoothNoise(u * 12, v * 12, 12, 149);
+        const micro = smoothNoise(u * 48, v * 48, 48, 163);
+        h = 0.42 + scrim * 0.28 + wave * 0.18 + micro * 0.12;
+        grain = 0.46 + scrim * 0.14 + wave * 0.22 + micro * 0.18;
+        rough = 0.30 + scrim * 0.25 + micro * 0.20;
+      } else if (kind === 'plastic') {
+        // Fine matte-pebbled ABS/polypropylene micro-grain
+        const p1 = smoothNoise(u * 40, v * 40, 40, 173);
+        const p2 = smoothNoise(u * 96, v * 96, 96, 181);
+        const speck = hash2(x, y, 191);
+        h = 0.40 + p1 * 0.28 + p2 * 0.24 + speck * 0.08;
+        grain = 0.45 + p1 * 0.20 + p2 * 0.22 + speck * 0.13;
+        rough = 0.32 + p1 * 0.24 + p2 * 0.22;
+      } else if (kind === 'wood') {
+        // Organic flowing wood grain rings + fine longitudinal pores
+        const warp = smoothNoise(u * 6, v * 3, 6, 211) * 1.6 + smoothNoise(u * 18, v * 6, 18, 223) * 0.35;
+        const rings = 0.5 + 0.5 * Math.sin((u * 14 + warp) * Math.PI * 2);
+        const pore = smoothNoise(u * 48, v * 10, 48, 229);
+        h = 0.35 + rings * 0.42 + pore * 0.23;
+        grain = 0.28 + rings * 0.44 + pore * 0.28;
+        rough = 0.38 + (1 - rings) * 0.32 + pore * 0.20;
+      } else if (kind === 'metal') {
+        // Brushed aluminum / stainless hairline streaks
+        const streak = smoothNoise(u * 8, v * 96, 96, 241);
+        const fine = smoothNoise(u * 16, v * 128, 128, 251);
+        h = 0.40 + streak * 0.35 + fine * 0.25;
+        grain = 0.42 + streak * 0.32 + fine * 0.26;
+        rough = 0.25 + streak * 0.35 + fine * 0.20;
+      } else if (kind === 'leather') {
+        // Pebbled leather cells & organic creases
+        const n1 = smoothNoise(u * 26, v * 26, 26, 263);
+        const n2 = smoothNoise(u * 52, v * 52, 52, 271);
+        const cell = Math.pow(n1, 0.75) * 0.7 + n2 * 0.3;
+        h = 0.28 + cell * 0.62;
+        grain = 0.34 + cell * 0.52;
+        rough = 0.35 + (1 - cell) * 0.45;
+      } else if (kind === 'canvas') {
+        // Coarse heavy duck canvas basketweave
+        const freq = 14;
+        const cellX = Math.floor(u * freq), cellY = Math.floor(v * freq);
+        const lx = (u * freq) % 1, ly = (v * freq) % 1;
+        const checker = (cellX + cellY) % 2 === 0;
+        const warp = Math.sin(lx * Math.PI), weft = Math.sin(ly * Math.PI);
+        const weave = checker ? (warp * 0.8 + weft * 0.2) : (weft * 0.8 + warp * 0.2);
+        const fuzz = smoothNoise(u * 36, v * 36, 36, 281);
+        h = weave * 0.78 + fuzz * 0.22;
+        grain = 0.30 + weave * 0.44 + fuzz * 0.20;
+        rough = 0.52 + (1 - weave) * 0.32 + fuzz * 0.14;
+      } else if (kind === 'ribbed') {
+        // Vertical ribbed knit / pique ridges
+        const rib = 0.5 + 0.5 * Math.cos(u * Math.PI * 2 * 22);
+        const stitch = 0.5 + 0.5 * Math.sin(v * Math.PI * 2 * 36 + (rib - 0.5) * 1.1);
+        const slub = smoothNoise(u * 20, v * 20, 20, 293);
+        h = rib * 0.62 + stitch * 0.26 + slub * 0.12;
+        grain = 0.34 + rib * 0.34 + stitch * 0.22 + slub * 0.10;
+        rough = 0.48 + (1 - rib) * 0.32 + slub * 0.16;
+      } else if (kind === 'sandstone') {
+        // Mineral ceramic & matte speckled stoneware
+        const n1 = smoothNoise(u * 18, v * 18, 18, 307);
+        const n2 = smoothNoise(u * 48, v * 48, 48, 313);
+        const grit = hash2(x, y, 331);
+        const speck = grit > 0.955 ? 0.12 : (grit < 0.03 ? 0.88 : 0.5);
+        h = 0.32 + n1 * 0.28 + n2 * 0.22 + (grit - 0.5) * 0.18;
+        grain = 0.36 + n1 * 0.24 + n2 * 0.18 + (speck - 0.5) * 0.36;
+        rough = 0.50 + n2 * 0.30 + grit * 0.18;
+      } else if (kind === 'carbon') {
+        // 2x2 diagonal twill carbon-fiber weave
+        const freq = 20;
+        const gx = Math.floor(u * freq), gy = Math.floor(v * freq);
+        const phase = (gx + gy) % 4;
+        const isWarp = phase < 2;
+        const lx = (u * freq) % 1, ly = (v * freq) % 1;
+        const strand = isWarp ? Math.sin(lx * Math.PI) : Math.sin(ly * Math.PI);
+        const micro = smoothNoise(u * 64, v * 64, 64, 347);
+        h = 0.30 + strand * 0.58 + micro * 0.12;
+        grain = 0.26 + (isWarp ? 0.22 : 0.08) + strand * 0.34 + micro * 0.08;
+        rough = 0.22 + (isWarp ? 0.10 : 0.28) + (1 - strand) * 0.24;
+      } else if (kind === 'linen') {
+        // Crisp bookbinding / rigid-box linen emboss crosshatch
+        const f = 32;
+        const wx = Math.pow(Math.sin(u * Math.PI * 2 * f) * 0.5 + 0.5, 0.7);
+        const wy = Math.pow(Math.sin(v * Math.PI * 2 * f) * 0.5 + 0.5, 0.7);
+        const cross = 0.5 * (wx + wy);
+        const pulp = smoothNoise(u * 28, v * 28, 28, 359);
+        h = cross * 0.72 + pulp * 0.28;
+        grain = 0.38 + cross * 0.38 + pulp * 0.24;
+        rough = 0.42 + (1 - cross) * 0.34 + pulp * 0.20;
+      } else if (kind === 'hammered') {
+        // Hand-hammered metal dimples using periodic low-frequency interference + cellular ridge
+        const d1 = smoothNoise(u * 10, v * 10, 10, 373);
+        const d2 = smoothNoise(u * 10 + 0.5, v * 10 + 0.5, 10, 383);
+        const ridge = Math.abs(d1 - 0.5) * 2 * 0.65 + Math.abs(d2 - 0.5) * 2 * 0.35;
+        const micro = smoothNoise(u * 40, v * 40, 40, 397);
+        h = 0.25 + ridge * 0.62 + micro * 0.13;
+        grain = 0.36 + ridge * 0.42 + micro * 0.22;
+        rough = 0.20 + (1 - ridge) * 0.32 + micro * 0.18;
       }
 
       const idx = (y * S + x) * 4;

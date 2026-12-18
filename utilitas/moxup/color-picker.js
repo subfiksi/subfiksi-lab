@@ -1,4 +1,13 @@
 // Subtils-UI custom HSV/Hue color picker popover shared across all MOXUP color controls.
+import {
+  getBrandPalettes,
+  getBrandPrefs,
+  togglePinBrand,
+  addCustomBrand,
+  removeCustomBrand,
+  addColorToBrand,
+  removeCustomColor,
+} from './brandPalettes.js';
 
 const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
 
@@ -100,6 +109,18 @@ export function initColorPicker({ get, set, changed, commit, resolveDef }) {
   const eyeBtn = document.getElementById('cpEye');
   const resetBtn = document.getElementById('cpReset');
   const closeBtn = document.getElementById('cpClose');
+  const brandSelectEl = document.getElementById('cpBrandSelect');
+  const brandPinBtn = document.getElementById('cpBrandPinBtn');
+  const brandDelBtn = document.getElementById('cpBrandDelBtn');
+  const brandPinsEl = document.getElementById('cpBrandPins');
+  const brandSwatchesEl = document.getElementById('cpBrandSwatches');
+  const brandCapEl = document.getElementById('cpBrandCap');
+  const newBrandBtn = document.getElementById('cpNewBrand');
+  const saveColorBtn = document.getElementById('cpSaveBrandColor');
+  const brandFormEl = document.getElementById('cpBrandForm');
+  const brandInputEl = document.getElementById('cpBrandInput');
+  const brandSaveBtn = document.getElementById('cpBrandSaveBtn');
+  const brandCancelBtn = document.getElementById('cpBrandCancelBtn');
 
   if (!('EyeDropper' in window)) eyeBtn.hidden = true;
 
@@ -107,6 +128,160 @@ export function initColorPicker({ get, set, changed, commit, resolveDef }) {
   let activePath = null;
   let suppressBtn = null;
   let hsv = { h: 215, s: 0.77, v: 0.33 };
+  let activeBrandId = 'subfiksi';
+  let formMode = null; // 'brand' | 'color'
+
+  function renderBrandPalette() {
+    if (!brandSelectEl || !brandSwatchesEl) return;
+    const allList = getBrandPalettes();
+    const { pinned, hidden } = getBrandPrefs();
+    const hiddenSet = new Set(hidden);
+    const list = allList.filter((b) => !hiddenSet.has(b.id));
+    const pool = list.length ? list : allList;
+    if (!pool.some((b) => b.id === activeBrandId)) activeBrandId = pinned.find((id) => pool.some((b) => b.id === id)) || pool[0]?.id || 'subfiksi';
+    const curBrand = pool.find((b) => b.id === activeBrandId) || pool[0];
+    const activeHex = normHex(hexEl.value || '') || '';
+
+    brandSelectEl.replaceChildren();
+    for (const b of pool) {
+      const opt = document.createElement('option');
+      opt.value = b.id;
+      opt.textContent = b.name;
+      if (b.id === curBrand?.id) opt.selected = true;
+      brandSelectEl.append(opt);
+    }
+
+    if (brandPinBtn) {
+      const isPinned = pinned.includes(curBrand?.id);
+      brandPinBtn.classList.toggle('is-active', isPinned);
+      brandPinBtn.textContent = isPinned ? '★' : '☆';
+      brandPinBtn.title = isPinned ? 'Lepas pin dari akses cepat' : 'Sematkan brand ke akses cepat (maks. 3)';
+    }
+    if (brandDelBtn) {
+      brandDelBtn.hidden = !curBrand || !!curBrand.builtIn;
+      brandDelBtn.title = curBrand ? `Hapus brand "${curBrand.name}"` : 'Hapus brand kustom';
+    }
+
+    if (brandPinsEl) {
+      const pinList = pinned.map((id) => pool.find((b) => b.id === id)).filter(Boolean);
+      brandPinsEl.innerHTML = pinList.map((b) =>
+        `<button type="button" class="mox-brand-pin-btn ${b.id === curBrand?.id ? 'is-active' : ''}" data-brand="${b.id}" title="${b.name}">${b.name}</button>`
+      ).join('');
+    }
+
+    const colors = curBrand?.colors || [];
+    brandSwatchesEl.innerHTML = colors.map((c) => {
+      const del = c.builtIn ? '' : `<span class="mox-brand-tile-del" data-del-color="${c.hex}" data-del-name="${c.name.replace(/"/g, '&quot;')}" title="Hapus warna">×</span>`;
+      const isCur = activeHex === c.hex ? 'is-active' : '';
+      return `<button type="button" class="mox-brand-tile ${isCur}" data-pick-brand="${c.hex}" data-pick-name="${c.name.replace(/"/g, '&quot;')}" style="background:${c.hex}" title="${c.name} (${c.hex})" aria-label="${c.name} (${c.hex})">${del}</button>`;
+    }).join('') || '<span style="grid-column:1/-1; font-size:11px; color:#7C8599; text-align:center;">Belum ada warna. Klik "+ Warna".</span>';
+
+    if (brandCapEl) {
+      const matched = colors.find((c) => c.hex === activeHex);
+      brandCapEl.innerHTML = matched
+        ? `<strong>${matched.name}</strong><span>${matched.hex}</span>`
+        : colors[0]
+          ? `<span>${curBrand.name}</span><span>${colors.length} warna</span>`
+          : '';
+    }
+  }
+
+  function notifyBrandsChanged() {
+    renderBrandPalette();
+    window.dispatchEvent(new CustomEvent('mox:brands-changed', { detail: { activeBrandId } }));
+  }
+
+  renderBrandPalette();
+  window.addEventListener('mox:brands-changed', (e) => {
+    if (e.detail?.activeBrandId && e.detail.source === 'sidebar') activeBrandId = e.detail.activeBrandId;
+    renderBrandPalette();
+  });
+
+  brandSelectEl?.addEventListener('change', () => {
+    activeBrandId = brandSelectEl.value;
+    renderBrandPalette();
+  });
+
+  brandPinBtn?.addEventListener('click', () => {
+    togglePinBrand(activeBrandId);
+    notifyBrandsChanged();
+  });
+
+  brandDelBtn?.addEventListener('click', () => {
+    const cur = getBrandPalettes().find((b) => b.id === activeBrandId);
+    if (!cur || cur.builtIn) return;
+    removeCustomBrand(activeBrandId);
+    notifyBrandsChanged();
+  });
+
+  brandPinsEl?.addEventListener('click', (e) => {
+    const tab = e.target.closest('[data-brand]');
+    if (!tab) return;
+    activeBrandId = tab.dataset.brand;
+    renderBrandPalette();
+  });
+
+  brandSwatchesEl?.addEventListener('mouseover', (e) => {
+    const tile = e.target.closest('[data-pick-brand]');
+    if (!tile || !brandCapEl) return;
+    brandCapEl.innerHTML = `<strong>${tile.dataset.pickName}</strong><span>${tile.dataset.pickBrand}</span>`;
+  });
+  brandSwatchesEl?.addEventListener('mouseleave', () => renderBrandPalette());
+
+  brandSwatchesEl?.addEventListener('click', (e) => {
+    const delEl = e.target.closest('[data-del-color]');
+    if (delEl) {
+      e.stopPropagation();
+      removeCustomColor(activeBrandId, delEl.dataset.delColor, delEl.dataset.delName);
+      notifyBrandsChanged();
+      return;
+    }
+    const chip = e.target.closest('[data-pick-brand]');
+    if (!chip || !activePath) return;
+    const hex = normHex(chip.dataset.pickBrand);
+    if (!hex) return;
+    setFromHex(hex);
+    paintControls(hex);
+    set(activePath, hex);
+    changed(activePath);
+    renderBrandPalette();
+    commit();
+  });
+
+  function openBrandForm(mode) {
+    formMode = mode;
+    if (!brandFormEl || !brandInputEl) return;
+    brandFormEl.hidden = false;
+    brandInputEl.value = '';
+    brandInputEl.placeholder = mode === 'brand' ? 'Nama perusahaan / brand...' : 'Nama warna (mis. Tosca Brand)...';
+    brandInputEl.focus();
+  }
+
+  newBrandBtn?.addEventListener('click', () => openBrandForm('brand'));
+  saveColorBtn?.addEventListener('click', () => openBrandForm('color'));
+  brandCancelBtn?.addEventListener('click', () => { if (brandFormEl) brandFormEl.hidden = true; formMode = null; });
+
+  function submitBrandForm() {
+    if (!brandInputEl || !formMode) return;
+    const val = brandInputEl.value.trim();
+    const curHex = normHex(hexEl.value) || hsvToHex(hsv.h, hsv.s, hsv.v);
+    if (formMode === 'brand') {
+      if (!val) return;
+      const newId = addCustomBrand(val, { name: curHex, hex: curHex });
+      if (newId) activeBrandId = newId;
+    } else {
+      addColorToBrand(activeBrandId, val || curHex, curHex);
+    }
+    brandFormEl.hidden = true;
+    formMode = null;
+    notifyBrandsChanged();
+  }
+
+  brandSaveBtn?.addEventListener('click', submitBrandForm);
+  brandInputEl?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); submitBrandForm(); }
+    if (e.key === 'Escape') { brandFormEl.hidden = true; formMode = null; }
+  });
 
   function setFromHex(hex) {
     const next = hexToHsv(hex);
@@ -142,7 +317,7 @@ export function initColorPicker({ get, set, changed, commit, resolveDef }) {
   }
 
   function placeFallback(btn) {
-    if (window.CSS?.supports?.('position-area: block-end')) {
+    if (window.innerWidth <= 680 || window.CSS?.supports?.('position-area: block-end')) {
       pop.style.left = '';
       pop.style.top = '';
       return;
@@ -180,6 +355,7 @@ export function initColorPicker({ get, set, changed, commit, resolveDef }) {
     titleEl.textContent = btn.dataset.title || 'Pilih Warna';
     resetBtn.hidden = !resolveDef?.(btn);
     paintControls(cur);
+    renderBrandPalette();
     pop.removeAttribute('data-closing');
     try { pop.showPopover({ source: btn }); } catch { pop.showPopover(); }
     placeFallback(btn);

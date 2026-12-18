@@ -7,7 +7,22 @@ $mime = @{
   '.glb' = 'model/gltf-binary'; '.woff2' = 'font/woff2'
 }
 
-# port 3210, atau yang berikutnya bila sedang dipakai (misalnya aplikasi ini sudah terbuka)
+# Jika MOXUP sudah berjalan di port 3210, langsung buka ulang tab port 3210 agar penyimpanan IndexedDB tetap satu origin
+function Test-MoxupRunning([int]$p) {
+  try {
+    $req = [System.Net.HttpWebRequest]::Create("http://localhost:$p/index.html")
+    $req.Timeout = 500
+    $req.Method = 'HEAD'
+    $resp = $req.GetResponse()
+    $ok = $resp.StatusCode -eq [System.Net.HttpStatusCode]::OK
+    $resp.Close()
+    return $ok
+  } catch {
+    return $false
+  }
+}
+
+# port 3210, atau yang berikutnya bila dipakai aplikasi lain (bukan MOXUP)
 $listener = $null
 foreach ($port in 3210..3219) {
   try {
@@ -16,7 +31,13 @@ foreach ($port in 3210..3219) {
     $try.Start()
     $listener = $try
     break
-  } catch { }
+  } catch {
+    if ($port -eq 3210 -and (Test-MoxupRunning 3210)) {
+      Write-Host 'MOXUP sudah berjalan di http://localhost:3210 — membuka ulang halaman agar data tersimpan tetap sinkron.'
+      if (-not $env:MOCKUP_NO_OPEN) { Start-Process 'http://localhost:3210/' }
+      exit 0
+    }
+  }
 }
 if (-not $listener) {
   Write-Host 'MOXUP tidak bisa dimulai: port 3210-3219 sedang dipakai semua.'

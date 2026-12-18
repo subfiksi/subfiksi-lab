@@ -416,6 +416,23 @@
     }
   }
 
+  .mox-mobile-bar {
+    display: none;
+  }
+
+  @media (max-width: 680px) {
+    .mox-cp {
+      position: fixed !important;
+      position-anchor: none !important;
+      inset: auto 10px 10px 10px !important;
+      width: auto !important;
+      max-width: 420px;
+      margin: 0 auto !important;
+      max-height: 76dvh;
+      overflow-y: auto;
+    }
+  }
+
   .mox-cp-head {
     display: flex;
     align-items: center;
@@ -553,6 +570,452 @@
     box-shadow: var(--sbt-shadow-well), var(--sbt-focus-ring);
   }
 
+  .mox-cp-brands {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px;
+    border-radius: var(--sbt-radius-inner);
+    background-color: var(--sbt-bg-slot);
+    box-shadow: inset 0 1px 2px rgba(16, 24, 40, 0.04);
+  }
+
+  .mox-cp-brand-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--sbt-ink-secondary);
+  }
+
+  .mox-brand-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .mox-brand-ctrl {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .mox-brand-select {
+    max-width: 146px;
+    height: 27px;
+    padding: 0 22px 0 9px;
+    border: 1px solid rgba(16, 24, 40, 0.08);
+    border-radius: var(--sbt-radius-control);
+    background-color: var(--sbt-bg-elevated);
+    box-shadow: var(--sbt-shadow-ceramic);
+    color: var(--sbt-ink-primary);
+    font: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    outline: none;
+    text-overflow: ellipsis;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 6px center;
+  }
+
+  .mox-brand-select:focus-visible {
+    box-shadow: var(--sbt-shadow-ceramic), 0 0 0 2px var(--sbt-fiksiblu);
+  }
+
+  .mox-brand-icon-btn {
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: none;
+    border-radius: var(--sbt-radius-control);
+    background-color: var(--sbt-bg-elevated);
+    box-shadow: var(--sbt-shadow-ceramic);
+    color: var(--sbt-ink-muted);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-grid;
+    place-items: center;
+    cursor: pointer;
+    flex: none;
+    transition: color 0.14s ease, background-color 0.14s ease, transform 0.1s ease;
+  }
+
+  .mox-brand-icon-btn:hover {
+    color: var(--sbt-ink-primary);
+    transform: translateY(-0.5px);
+  }
+
+  .mox-brand-icon-btn.is-active {
+    color: var(--sbt-suboren);
+  }
+
+  .mox-brand-pins {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    padding: 3px;
+    border-radius: var(--sbt-radius-control);
+    background-color: var(--sbt-bg-recessed);
+    box-shadow: var(--sbt-shadow-well);
+  }
+
+  .mox-brand-pins:empty {
+    display: none;
+  }
+
+  .mox-brand-pin-btn {
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--sbt-ink-secondary);
+    font: inherit;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 5px 6px;
+    border-radius: 6px;
+    cursor: pointer;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: background-color 0.14s ease, color 0.14s ease;
+  }
+
+  .mox-brand-pin-btn:hover {
+    color: var(--sbt-ink-primary);
+    background: var(--sbt-bg-hover-tile);
+  }
+
+  .mox-brand-pin-btn.is-active {
+    background: var(--sbt-obsidian-grad);
+    color: var(--sbt-ink-on-dark);
+    box-shadow: var(--sbt-shadow-obsidian);
+  }
+
+  .mox-brand-dlg {
+    width: min(440px, 94vw);
+  }
+
+  .mox-bmgr-tools {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .mox-bmgr-tools .sbt-input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .mox-bmgr-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 52vh;
+    overflow-y: auto;
+    padding: 6px;
+    border-radius: var(--sbt-radius-inner);
+    background-color: var(--sbt-bg-slot);
+    box-shadow: var(--sbt-shadow-well);
+  }
+
+  .mox-bmgr-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: var(--sbt-radius-control);
+    background-color: var(--sbt-bg-elevated);
+    box-shadow: var(--sbt-shadow-ceramic);
+    transition: opacity 0.14s ease;
+  }
+
+  .mox-bmgr-row.is-hidden {
+    opacity: 0.52;
+  }
+
+  .mox-bmgr-info {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .mox-bmgr-dots {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+  }
+
+  .mox-bmgr-dot {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    border: 1.5px solid #ffffff;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.2);
+    margin-left: -4px;
+  }
+
+  .mox-bmgr-dot:first-child {
+    margin-left: 0;
+  }
+
+  .mox-bmgr-name {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--sbt-ink-primary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .mox-bmgr-ctrl {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+  }
+
+  .mox-switch {
+    position: relative;
+    display: inline-block;
+    width: 34px;
+    height: 20px;
+    cursor: pointer;
+    flex: none;
+  }
+
+  .mox-switch input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .mox-switch-track {
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    background: #cbd5e1;
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.16);
+    transition: background-color 0.16s ease;
+  }
+
+  .mox-switch-track::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.28);
+    transition: transform 0.16s ease;
+  }
+
+  .mox-switch input:checked + .mox-switch-track {
+    background: var(--sbt-fiksiblu);
+  }
+
+  .mox-switch input:checked + .mox-switch-track::after {
+    transform: translateX(14px);
+  }
+
+  .mox-brand-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    padding: 3px;
+    border-radius: var(--sbt-radius-control);
+    background-color: var(--sbt-bg-recessed);
+    box-shadow: var(--sbt-shadow-well);
+  }
+
+  .mox-brand-tab {
+    flex: 1 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--sbt-ink-secondary);
+    font: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+  }
+
+  .mox-brand-tab:hover {
+    color: var(--sbt-ink-primary);
+    background: var(--sbt-bg-hover-tile);
+  }
+
+  .mox-brand-tab.is-active {
+    background: var(--sbt-obsidian-grad);
+    color: var(--sbt-ink-on-dark);
+    box-shadow: var(--sbt-shadow-obsidian);
+  }
+
+  .mox-brand-del {
+    display: inline-grid;
+    place-items: center;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    font-size: 11px;
+    line-height: 1;
+    opacity: 0.72;
+    cursor: pointer;
+  }
+
+  .mox-brand-del:hover {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.22);
+  }
+
+  .mox-brand-swatches {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 7px;
+    padding: 8px;
+    border-radius: var(--sbt-radius-control);
+    background-color: var(--sbt-bg-recessed);
+    box-shadow: var(--sbt-shadow-well);
+  }
+
+  .mox-brand-tile {
+    position: relative;
+    width: 100%;
+    height: 28px;
+    padding: 0;
+    border: none;
+    outline: none;
+    border-radius: var(--sbt-radius-control);
+    cursor: pointer;
+    box-shadow: var(--sbt-shadow-ceramic), inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 0 0 1px rgba(16, 24, 40, 0.08);
+    transition: transform 0.12s ease, box-shadow 0.14s ease;
+  }
+
+  .mox-brand-tile:hover {
+    transform: translateY(-1px);
+  }
+
+  .mox-brand-tile:focus-visible {
+    box-shadow: var(--sbt-focus-ring);
+  }
+
+  .mox-brand-tile[aria-pressed="true"],
+  .mox-brand-tile.is-active {
+    box-shadow: 0 0 0 2px var(--sbt-bg-elevated), 0 0 0 4px var(--sbt-obsidian-mid);
+  }
+
+  .mox-brand-tile-del {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--sbt-obsidian-grad);
+    color: var(--sbt-ink-on-dark);
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 15px;
+    text-align: center;
+    box-shadow: var(--sbt-shadow-ceramic);
+    opacity: 0;
+    transition: opacity 0.12s ease;
+  }
+
+  .mox-brand-tile:hover .mox-brand-tile-del {
+    opacity: 1;
+  }
+
+  .mox-brand-caption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--sbt-ink-muted);
+    min-height: 16px;
+    padding: 0 2px;
+  }
+
+  .mox-brand-caption strong {
+    color: var(--sbt-ink-primary);
+    font-weight: 700;
+  }
+
+  .mox-brand-form {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .mox-brand-form[hidden] {
+    display: none;
+  }
+
+  .mox-brand-form input {
+    flex: 1;
+    min-width: 0;
+    height: 28px;
+    padding: 0 9px;
+    border: none;
+    outline: none;
+    border-radius: var(--sbt-radius-control);
+    background-color: var(--sbt-bg-recessed);
+    box-shadow: var(--sbt-shadow-well);
+    font: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--sbt-ink-primary);
+  }
+
+  .mox-brand-form input:focus-visible {
+    background-color: var(--sbt-bg-elevated);
+    box-shadow: var(--sbt-shadow-well), var(--sbt-focus-ring);
+  }
+
+  .mox-brand-mini-btn {
+    border: none;
+    outline: none;
+    background: var(--sbt-bg-elevated);
+    color: var(--sbt-ink-secondary);
+    box-shadow: var(--sbt-shadow-ceramic);
+    font: inherit;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+  }
+
+  .mox-brand-mini-btn:hover {
+    background: var(--sbt-obsidian-grad);
+    color: var(--sbt-ink-on-dark);
+    box-shadow: var(--sbt-shadow-obsidian);
+  }
+
   /* Choice Grids & Segmented Chips */
   .mox-chips-grid {
     display: grid;
@@ -625,9 +1088,117 @@
     box-shadow: var(--sbt-shadow-obsidian);
   }
 
+  #productCats,
   #uvPlaces.mox-places-grid {
     grid-auto-flow: row;
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* Ornaments & Batik Picker Grid */
+  .mox-orn-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    max-height: 224px;
+    overflow-y: auto;
+    padding: 2px;
+  }
+
+  .mox-orn-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 7px 4px 6px;
+    border: none;
+    outline: none;
+    border-radius: var(--sbt-radius-control);
+    background-color: var(--sbt-bg-elevated);
+    box-shadow: var(--sbt-shadow-ceramic);
+    color: var(--sbt-ink-secondary);
+    cursor: pointer;
+    transition: background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease, transform 0.1s ease;
+  }
+
+  .mox-orn-tile:hover {
+    background-color: var(--sbt-bg-hover-tile);
+    color: var(--sbt-fiksiblu);
+    transform: translateY(-1px);
+  }
+
+  .mox-orn-tile:focus-visible {
+    box-shadow: var(--sbt-focus-ring);
+  }
+
+  .mox-orn-tile svg {
+    width: 28px;
+    height: 28px;
+    display: block;
+    fill: currentColor;
+  }
+
+  .mox-orn-name {
+    width: 100%;
+    font-size: 9.5px;
+    font-weight: 600;
+    line-height: 1.15;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mox-orn-tile--saved {
+    position: relative;
+  }
+
+  .mox-orn-tile--saved img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    display: block;
+    border-radius: 4px;
+  }
+
+  .mox-orn-del {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 16px;
+    height: 16px;
+    border: none;
+    border-radius: 99px;
+    background: rgba(27, 28, 29, 0.14);
+    color: var(--sbt-ink-secondary);
+    font-size: 11px;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.12s ease, background-color 0.12s ease, color 0.12s ease;
+  }
+
+  .mox-orn-tile--saved:hover .mox-orn-del,
+  .mox-orn-del:focus-visible {
+    opacity: 1;
+  }
+
+  .mox-orn-del:hover {
+    background: var(--sbt-suboren);
+    color: #ffffff;
+  }
+
+  .mox-layer-group {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    padding: 1px 5px;
+    border-radius: 5px;
+    background: rgba(255, 102, 0, 0.13);
+    color: var(--sbt-suboren);
+    flex: 0 0 auto;
   }
 
   /* Swatches */
@@ -672,8 +1243,383 @@
   /* Products Grid */
   .mox-products {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 8px;
+  }
+
+  @media (max-width: 560px) {
+    .mox-products {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .mox-prod-hero-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 10px 7px 7px;
+    border: none;
+    outline: none;
+    border-radius: var(--sbt-radius-inner);
+    background-color: var(--sbt-bg-slot);
+    box-shadow: var(--sbt-shadow-ceramic);
+    color: var(--sbt-ink-primary);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+  }
+
+  .mox-prod-hero-btn:hover {
+    background-color: var(--sbt-bg-hover-tile);
+    transform: translateY(-1px);
+  }
+
+  .mox-prod-hero-btn:focus-visible {
+    box-shadow: var(--sbt-focus-ring);
+  }
+
+  .mox-prod-hero-thumb {
+    width: 46px;
+    height: 46px;
+    border-radius: var(--sbt-radius-control);
+    background: radial-gradient(circle at 50% 42%, rgb(222 228 238) 0%, rgb(192 201 216) 100%);
+    box-shadow: var(--sbt-shadow-well);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    flex: none;
+  }
+
+  .mox-prod-hero-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 2px;
+  }
+
+  .mox-prod-hero-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .mox-prod-hero-cat {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--sbt-suboren);
+  }
+
+  .mox-prod-hero-name {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--sbt-ink-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mox-prod-hero-cta {
+    padding: 5px 10px;
+    border-radius: var(--sbt-radius-pill);
+    background: var(--sbt-obsidian-grad);
+    color: var(--sbt-ink-on-dark);
+    font-size: 11px;
+    font-weight: 700;
+    box-shadow: var(--sbt-shadow-obsidian);
+    flex: none;
+  }
+
+  .mox-prod-quick {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .mox-prod-quick button {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 4px 6px;
+    border: none;
+    outline: none;
+    border-radius: var(--sbt-radius-control);
+    background-color: var(--sbt-bg-slot);
+    color: var(--sbt-ink-secondary);
+    font-family: var(--sbt-font-body);
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.14s ease, box-shadow 0.14s ease, color 0.14s ease;
+  }
+
+  .mox-prod-quick button:hover {
+    background-color: var(--sbt-bg-hover-tile);
+    color: var(--sbt-ink-primary);
+  }
+
+  .mox-prod-quick button[aria-pressed="true"] {
+    background-color: var(--sbt-bg-elevated);
+    color: var(--sbt-ink-primary);
+    font-weight: 700;
+    box-shadow: var(--sbt-shadow-tile);
+  }
+
+  .mox-prod-quick button[aria-pressed="true"]::after {
+    content: "";
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 5px;
+    height: 5px;
+    border-radius: var(--sbt-radius-pill);
+    background-color: var(--sbt-suboren);
+    box-shadow: var(--sbt-suboren-glow);
+  }
+
+  .mox-prod-quick button[data-draft="1"]::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 5px;
+    height: 5px;
+    border-radius: var(--sbt-radius-pill);
+    background-color: var(--sbt-fiksiblu);
+    box-shadow: 0 0 0 1.5px var(--sbt-bg-elevated);
+    z-index: 1;
+  }
+
+  .mox-prod-quick img {
+    width: 100%;
+    aspect-ratio: 1;
+    padding: 2px;
+    border-radius: 6px;
+    background: radial-gradient(circle at 50% 42%, rgb(222 228 238) 0%, rgb(192 201 216) 100%);
+    object-fit: contain;
+  }
+
+  .mox-prod-quick-label {
+    width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: center;
+  }
+
+  .mox-mat-swatches {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 7px;
+    padding: 8px;
+    border-radius: var(--sbt-radius-control);
+    background-color: var(--sbt-bg-recessed);
+    box-shadow: var(--sbt-shadow-well);
+  }
+
+  .mox-mat-tile {
+    position: relative;
+    width: 100%;
+    height: 28px;
+    padding: 0;
+    border: none;
+    outline: none;
+    border-radius: var(--sbt-radius-control);
+    cursor: pointer;
+    box-shadow: var(--sbt-shadow-ceramic), inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 0 0 1px rgba(16, 24, 40, 0.1);
+    transition: transform 0.12s ease, box-shadow 0.14s ease;
+  }
+
+  .mox-mat-tile:hover {
+    transform: translateY(-1px);
+  }
+
+  .mox-mat-tile[aria-pressed="true"] {
+    box-shadow: 0 0 0 2px var(--sbt-bg-elevated), 0 0 0 3.5px var(--sbt-obsidian);
+  }
+
+  #finishSwatches .mox-mat-tile[data-v="glossy"] {
+    background: radial-gradient(circle at 28% 26%, #ffffff 0%, #f1f5f9 36%, #cbd5e1 80%, #94a3b8 100%);
+  }
+
+  #finishSwatches .mox-mat-tile[data-v="matte"] {
+    background: linear-gradient(155deg, #e2e8f0 0%, #cbd5e1 100%);
+  }
+
+  #finishSwatches .mox-mat-tile[data-v="steel"] {
+    background: linear-gradient(130deg, #64748b 0%, #f8fafc 28%, #94a3b8 52%, #e2e8f0 74%, #475569 100%);
+  }
+
+  #finishSwatches .mox-mat-tile[data-v="chrome"] {
+    background: linear-gradient(168deg, #e0f2fe 0%, #ffffff 34%, #334155 52%, #0f172a 56%, #94a3b8 84%, #f1f5f9 100%);
+  }
+
+  #finishSwatches .mox-mat-tile[data-v="pearl"] {
+    background: linear-gradient(135deg, #fdf2f8 0%, #e0f2fe 36%, #ede9fe 68%, #f8fafc 100%);
+  }
+
+  #finishSwatches .mox-mat-tile[data-v="satin"] {
+    background: radial-gradient(circle at 32% 28%, #f8fafc 0%, #dbeafe 42%, #93c5fd 100%);
+  }
+
+  #finishSwatches .mox-mat-tile[data-v="carton"] {
+    background: linear-gradient(155deg, #f5efe6 0%, #e7decb 100%);
+  }
+
+  #finishSwatches .mox-mat-tile[data-v="fabric"] {
+    background-color: #64748b;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.12) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(90deg, rgba(15,23,42,0.12) 0 1px, transparent 1px 3px);
+  }
+
+  #finishSwatches .mox-mat-tile[data-v="terpal"] {
+    background: linear-gradient(150deg, #475569 0%, #64748b 42%, #1e293b 100%);
+  }
+
+  #finishSwatches .mox-mat-tile[data-v="wood"] {
+    background: linear-gradient(145deg, #d4a373 0%, #a47148 58%, #7f4f24 100%);
+  }
+
+  #textureSwatches .mox-mat-tile[data-v="none"] {
+    background: linear-gradient(145deg, #f8fafc 0%, #e2e8f0 100%);
+  }
+
+  #textureSwatches .mox-mat-tile[data-v="carton"] {
+    background-color: #efe7da;
+    background-image: radial-gradient(rgba(120, 96, 68, 0.24) 1px, transparent 1px);
+    background-size: 5px 5px;
+  }
+
+  #textureSwatches .mox-mat-tile[data-v="cardboard"] {
+    background-color: #d2b48c;
+    background-image: repeating-linear-gradient(90deg, rgba(120, 74, 30, 0.22) 0 2px, transparent 2px 5px);
+  }
+
+  #textureSwatches .mox-mat-tile[data-v="linen"] {
+    background-color: #e2e8f0;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(71, 85, 105, 0.14) 0 1px, transparent 1px 2px),
+      repeating-linear-gradient(90deg, rgba(71, 85, 105, 0.14) 0 1px, transparent 1px 2px);
+  }
+
+  #textureSwatches .mox-mat-tile[data-v="sandstone"] {
+    background-color: #d6d3cd;
+    background-image:
+      radial-gradient(rgba(68, 64, 60, 0.34) 1px, transparent 1.2px),
+      radial-gradient(rgba(255, 255, 255, 0.45) 1px, transparent 1.2px);
+    background-size: 7px 7px, 5px 5px;
+    background-position: 0 0, 3px 2px;
+  }
+
+  #textureSwatches .mox-mat-tile[data-v="fabric"] {
+    background-color: #64748b;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.16) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(90deg, rgba(15,23,42,0.16) 0 1px, transparent 1px 3px);
+  }
+
+  #textureSwatches .mox-mat-tile[data-v="canvas"] {
+    background-color: #cbd5e1;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(51, 65, 85, 0.22) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(90deg, rgba(51, 65, 85, 0.22) 0 2px, transparent 2px 5px);
+  }
+
+  #textureSwatches .mox-mat-tile[data-v="ribbed"] {
+    background-color: #475569;
+    background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0 2px, rgba(15, 23, 42, 0.28) 2px 4px);
+  }
+
+  #textureSwatches .mox-mat-tile[data-v="tarpaulin"] {
+    background-color: #334155;
+    background-image:
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.13) 0 1px, transparent 1px 4px),
+      repeating-linear-gradient(-45deg, rgba(15,23,42,0.22) 0 1px, transparent 1px 4px);
+  }
+
+  #textureSwatches .mox-mat-tile[data-v="plastic"] {
+    background-color: #cbd5e1;
+    background-image:
+      radial-gradient(circle at 30% 30%, rgba(255,255,255,0.5) 0%, transparent 55%),
+      radial-gradient(rgba(15, 23, 42, 0.14) 0.9px, transparent 1px);
+    background-size: 100% 100%, 4px 4px;
+  }
+
+  #textureSwatches .mox-mat-tile[data-v="wood"] {
+    background-color: #b47b49;
+    background-image: repeating-linear-gradient(8deg, rgba(92, 52, 20, 0.24) 0 2px, rgba(238, 198, 154, 0.16) 2px 5px, transparent 5px 8px);
+  }
+
+  #textureSwatches .mox-mat-tile[data-v="metal"] {
+    background-color: #94a3b8;
+    background-image: repeating-linear-gradient(0deg, rgba(255,255,255,0.22) 0 1px, rgba(51,65,85,0.14) 1px 2px);
+  }
+
+  #textureSwatches .mox-mat-tile[data-v="hammered"] {
+    background-color: #94a3b8;
+    background-image:
+      radial-gradient(circle, rgba(255,255,255,0.42) 1.6px, rgba(30,41,59,0.24) 2.5px, transparent 3.2px),
+      radial-gradient(circle, rgba(255,255,255,0.34) 1.5px, rgba(30,41,59,0.20) 2.4px, transparent 3px);
+    background-size: 8px 8px;
+    background-position: 0 0, 4px 4px;
+  }
+
+  #textureSwatches .mox-mat-tile[data-v="carbon"] {
+    background-color: #1e293b;
+    background-image:
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.16) 0 2px, transparent 2px 4px),
+      repeating-linear-gradient(-45deg, rgba(0,0,0,0.45) 0 2px, transparent 2px 4px);
+  }
+
+  #textureSwatches .mox-mat-tile[data-v="leather"] {
+    background-color: #5c3a21;
+    background-image:
+      radial-gradient(rgba(255,255,255,0.12) 1.2px, transparent 1.6px),
+      radial-gradient(rgba(0,0,0,0.30) 1.4px, transparent 2px);
+    background-size: 6px 6px;
+    background-position: 0 0, 3px 3px;
+  }
+
+  .mox-catalog-dialog {
+    width: min(680px, 95vw);
+    max-height: min(86vh, 720px);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  dialog.mox-catalog-dialog:not([open]) {
+    display: none;
+  }
+
+  .mox-catalog-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .mox-catalog-bar .sbt-input {
+    flex: 1 1 180px;
+    min-width: 0;
+  }
+
+  .mox-catalog-scroll {
+    overflow-y: auto;
+    flex: 1;
+    min-height: 0;
+    padding: 4px 2px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
   }
 
   .mox-products button {
@@ -721,6 +1667,19 @@
     border-radius: var(--sbt-radius-pill);
     background-color: var(--sbt-suboren);
     box-shadow: var(--sbt-suboren-glow);
+  }
+
+  .mox-products button[data-draft="1"]::before {
+    content: "";
+    position: absolute;
+    top: 7px;
+    left: 7px;
+    width: 6px;
+    height: 6px;
+    border-radius: var(--sbt-radius-pill);
+    background-color: var(--sbt-fiksiblu);
+    box-shadow: 0 0 0 2px var(--sbt-bg-elevated);
+    z-index: 1;
   }
 
   .mox-products img {
@@ -803,6 +1762,86 @@
 
   .mox-layers li.off .pick {
     opacity: 0.48;
+  }
+
+  .mox-layers li.is-clipped {
+    margin-left: 14px;
+    border-left: 2px solid rgba(0, 51, 128, 0.28);
+    padding-left: 6px;
+  }
+
+  .mox-mask-tag {
+    display: inline-block;
+    margin-left: 5px;
+    padding: 1px 5px;
+    border-radius: 999px;
+    background: rgba(0, 51, 128, 0.1);
+    color: #003380;
+    font-size: 9.5px;
+    font-weight: 700;
+    vertical-align: middle;
+  }
+
+  .mox-layers li[draggable="true"] {
+    cursor: grab;
+  }
+
+  .mox-layers li.is-dragging {
+    opacity: 0.45;
+  }
+
+  .mox-layers li.drop-before {
+    box-shadow: inset 0 2.5px 0 #FF6600;
+  }
+
+  .mox-layers li.drop-after {
+    box-shadow: inset 0 -2.5px 0 #FF6600;
+  }
+
+  .mox-order-col {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: none;
+  }
+
+  .mox-order-col button {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 15px;
+    padding: 0;
+    border: none;
+    border-radius: 4px;
+    background: var(--sbt-bg-recessed);
+    color: var(--sbt-ink-secondary);
+    cursor: pointer;
+    transition: background-color 0.12s ease, color 0.12s ease;
+  }
+
+  .mox-order-col button:hover:not(:disabled) {
+    background: var(--sbt-bg-elevated);
+    color: var(--sbt-ink-primary);
+  }
+
+  .mox-order-col button:disabled {
+    opacity: 0.32;
+    cursor: default;
+  }
+
+  .mox-ctx-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 8px;
+  }
+
+  .mox-ctx-kbd {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--sbt-ink-secondary);
+    opacity: 0.8;
   }
 
   .mox-layers .sbt-input {
@@ -938,6 +1977,7 @@
   .mox-stage-head {
     padding: 10px 16px;
     gap: 10px;
+    flex-wrap: wrap;
   }
 
   .mox-views {
@@ -1003,6 +2043,192 @@
     display: block;
     width: 100%;
     height: 100%;
+  }
+
+  .mox-workspace {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    overflow: hidden;
+  }
+
+  .mox-workspace[data-view-mode="split"] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .mox-workspace[data-view-mode="2d"] #stage {
+    display: none;
+  }
+
+  .mox-workspace[data-view-mode="3d"] #blueprintPane {
+    display: none;
+  }
+
+  .mox-bp-pane {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    border-right: 1px solid rgba(15, 23, 42, 0.08);
+    background: #eef2f6;
+  }
+
+  .mox-workspace[data-view-mode="2d"] .mox-bp-pane {
+    border-right: none;
+  }
+
+  #bpCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+  }
+
+  .mox-bp-hud {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    pointer-events: none;
+    z-index: 6;
+  }
+
+  .mox-bp-hud-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 6px;
+    border-radius: var(--sbt-radius-tray);
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: var(--sbt-shadow-ceramic);
+    pointer-events: auto;
+  }
+
+  .mox-bp-dims {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--sbt-ink-secondary);
+    padding: 0 6px;
+    white-space: nowrap;
+  }
+
+  .mox-bp-btn {
+    border: none;
+    background: transparent;
+    color: var(--sbt-ink-secondary);
+    font: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .mox-bp-btn:hover {
+    background: var(--sbt-bg-recessed);
+    color: var(--sbt-ink-primary);
+  }
+
+  .mox-bp-btn.is-active {
+    background: var(--sbt-obsidian-grad);
+    color: var(--sbt-ink-on-dark);
+  }
+
+  .mox-bp-pct {
+    font-size: 11px;
+    font-weight: 700;
+    min-width: 38px;
+    text-align: center;
+    color: var(--sbt-ink-secondary);
+  }
+
+  .mox-bp-size-pop {
+    position: absolute;
+    top: 56px;
+    left: 12px;
+    z-index: 7;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    padding: 8px 10px;
+    border-radius: var(--sbt-radius-tray);
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: var(--sbt-shadow-ceramic);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--sbt-ink-secondary);
+  }
+
+  .mox-bp-size-pop[hidden] {
+    display: none;
+  }
+
+  .mox-bp-num {
+    width: 64px;
+    padding: 4px 6px;
+    border-radius: 6px;
+    border: 1px solid rgba(15, 23, 42, 0.14);
+    background: #fff;
+    color: var(--sbt-ink-primary);
+    font: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-align: right;
+  }
+
+  .mox-bp-size-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--sbt-ink-secondary);
+  }
+
+  .mox-bp-size-row .mox-bp-num {
+    flex: 1;
+    min-width: 54px;
+  }
+
+  .mox-bp-tip {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: calc(100% - 24px);
+    padding: 3px 10px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.86);
+    color: var(--sbt-ink-muted);
+    font-size: 11px;
+    font-weight: 500;
+    pointer-events: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mox-viewmode {
+    padding: 4px;
+    gap: 3px;
+    flex-shrink: 0;
+  }
+
+  .mox-viewmode .sbt-seg-btn {
+    padding: 6px 10px;
+    font-size: 11.5px;
+    font-weight: 600;
   }
 
   body:not([data-ready]) .mox-frame {
@@ -1145,13 +2371,52 @@
     align-items: center;
   }
 
+  #credits {
+    width: min(560px, 94vw);
+  }
+
   #credits .sbt-modal-head {
-    margin-bottom: 8px;
+    margin-bottom: 10px;
+  }
+
+  .mox-cred-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    border-radius: var(--sbt-radius-inner);
+    background-color: var(--sbt-bg-slot);
+    box-shadow: var(--sbt-shadow-well);
+  }
+
+  .mox-cred-hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .mox-cred-logo {
+    height: 24px;
+    width: auto;
+    display: block;
+    object-fit: contain;
+  }
+
+  .mox-cred-badge {
+    padding: 3px 9px;
+    border-radius: var(--sbt-radius-pill);
+    background-color: var(--sbt-bg-elevated);
+    box-shadow: var(--sbt-shadow-ceramic);
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--sbt-ink-secondary);
   }
 
   #credits .mox-cred-lead {
-    margin: 0 0 22px;
-    font-size: 12.5px;
+    margin: 0;
+    font-size: 12px;
     line-height: 1.55;
     color: var(--sbt-ink-secondary);
   }
@@ -1162,38 +2427,39 @@
     gap: 12px;
   }
 
-  .mox-team-col {
+  .mox-studio-card {
     display: flex;
     flex-direction: column;
+    padding: 14px;
+    border-radius: var(--sbt-radius-inner);
+    background-color: var(--sbt-bg-elevated);
+    box-shadow: var(--sbt-shadow-ceramic);
     gap: 12px;
   }
 
-  .mox-dev-card {
-    flex: 1;
-    padding: 14px;
-    border-radius: var(--sbt-radius-inner);
-    background-color: var(--sbt-bg-slot);
-    box-shadow: var(--sbt-shadow-well);
+  .mox-dev-body {
     display: flex;
     flex-direction: column;
     gap: 6px;
+    flex: 1;
   }
 
   .mox-dev-role {
     align-self: flex-start;
-    padding: 2px 8px;
+    padding: 2px 9px;
     border-radius: var(--sbt-radius-pill);
-    background-color: var(--sbt-bg-elevated);
-    box-shadow: var(--sbt-shadow-ceramic);
-    font-size: 10.5px;
+    background-color: var(--sbt-bg-slot);
+    box-shadow: var(--sbt-shadow-well);
+    font-size: 10px;
     font-weight: 700;
+    letter-spacing: 0.02em;
     color: var(--sbt-fiksiblu);
   }
 
   .mox-dev-name {
     font-family: var(--sbt-font-display);
     font-size: 14px;
-    font-weight: 700;
+    font-weight: 800;
     color: var(--sbt-ink-primary);
     line-height: 1.3;
   }
@@ -1201,24 +2467,22 @@
   .mox-dev-desc {
     margin: 0;
     font-size: 11.5px;
-    line-height: 1.45;
+    line-height: 1.48;
     color: var(--sbt-ink-muted);
   }
 
-  .mox-brand-tile {
-    padding: 12px;
-    border-radius: var(--sbt-radius-inner);
-    background-color: var(--sbt-bg-elevated);
-    box-shadow: var(--sbt-shadow-ceramic);
+  .mox-studio-foot {
+    padding-top: 10px;
+    border-top: 1px solid rgba(15, 23, 42, 0.08);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 6px;
+    gap: 5px;
   }
 
   .mox-brand-slot {
-    height: 34px;
+    height: 30px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1231,19 +2495,41 @@
     object-fit: contain;
   }
 
-  /* Calibrate optical ink height across logos with different transparent vertical padding */
   .mox-brand-logo--next {
-    height: 31px;
+    height: 27px;
   }
 
   .mox-brand-logo--sub4ge {
-    height: 22px;
+    height: 20px;
   }
 
   .mox-brand-copy {
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 600;
     color: var(--sbt-ink-muted);
+  }
+
+  .mox-cred-meta {
+    margin-top: 12px;
+    padding: 9px 12px;
+    border-radius: var(--sbt-radius-control);
+    background-color: var(--sbt-bg-slot);
+    font-size: 11px;
+    line-height: 1.45;
+    color: var(--sbt-ink-muted);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  #credits .sbt-modal-foot {
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
   }
 
   kbd {
@@ -1255,6 +2541,532 @@
     font-size: 11px;
     font-weight: 600;
     color: var(--sbt-ink-primary);
+  }
+
+  /* Header Project & Save Controls */
+  .mox-proj-pill {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 34px;
+    padding: 0 11px;
+    border: none;
+    outline: none;
+    border-radius: var(--sbt-radius-control);
+    background-color: var(--sbt-bg-elevated);
+    box-shadow: var(--sbt-shadow-ceramic);
+    color: var(--sbt-ink-primary);
+    font-family: var(--sbt-font-body);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    max-width: 196px;
+    transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+  }
+
+  .mox-proj-pill:hover {
+    background-color: var(--sbt-bg-hover-tile);
+  }
+
+  .mox-proj-pill:focus-visible {
+    box-shadow: var(--sbt-focus-ring);
+  }
+
+  .mox-proj-pill-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .mox-save-led {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    flex: none;
+    background-color: var(--sbt-ink-muted);
+    opacity: 0.45;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  }
+
+  .mox-save-led.is-saved {
+    background-color: #16a34a;
+    opacity: 1;
+    box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.16);
+  }
+
+  .mox-save-led.is-dirty {
+    background-color: var(--sbt-suboren);
+    opacity: 1;
+    box-shadow: var(--sbt-suboren-glow);
+  }
+
+  .mox-save-btn {
+    height: 34px;
+    gap: 6px;
+  }
+
+  .mox-header-sep {
+    width: 1px;
+    height: 18px;
+    background: rgba(15, 23, 42, 0.09);
+    margin: 0 2px;
+    flex: none;
+  }
+
+  /* Inline Banner Action Chip */
+  #statusBanner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  #statusBanner[hidden] {
+    display: none;
+  }
+
+  #statusBanner [data-sbt-banner-text] {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .mox-banner-act {
+    flex: none;
+    border: none;
+    outline: none;
+    padding: 4px 9px;
+    border-radius: var(--sbt-radius-pill);
+    background: var(--sbt-obsidian-grad);
+    color: var(--sbt-ink-on-dark);
+    font-family: var(--sbt-font-body);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: var(--sbt-shadow-obsidian);
+    transition: opacity 0.14s ease, transform 0.12s ease;
+  }
+
+  .mox-banner-act:hover {
+    opacity: 0.92;
+  }
+
+  /* Projects & Drafts Modal */
+  dialog.mox-dialog.mox-projects-dialog {
+    max-width: 720px;
+    width: calc(100vw - 32px);
+    max-height: 86dvh;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px 22px;
+    overflow: hidden;
+  }
+
+  dialog.mox-projects-dialog:not([open]) {
+    display: none;
+  }
+
+  .mox-proj-head {
+    margin-bottom: 0;
+    align-items: center;
+  }
+
+  .mox-proj-savebox {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 12px;
+    border-radius: var(--sbt-radius-inner);
+    background-color: var(--sbt-bg-slot);
+    box-shadow: var(--sbt-shadow-well);
+  }
+
+  .mox-proj-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .mox-proj-form .sbt-input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .mox-proj-form-btns {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+  }
+
+  .mox-proj-statusrow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .mox-proj-tools {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .mox-proj-mini {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: none;
+    outline: none;
+    padding: 5px 10px;
+    border-radius: var(--sbt-radius-control);
+    background-color: var(--sbt-bg-elevated);
+    box-shadow: var(--sbt-shadow-ceramic);
+    color: var(--sbt-ink-secondary);
+    font-family: var(--sbt-font-body);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.14s ease, color 0.14s ease;
+  }
+
+  .mox-proj-mini:hover {
+    background-color: var(--sbt-bg-hover-tile);
+    color: var(--sbt-ink-primary);
+  }
+
+  .mox-proj-tabs {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mox-proj-tabs .sbt-seg-btn {
+    padding: 7px 10px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .mox-proj-tabs .sbt-seg-btn.is-active {
+    background: var(--sbt-obsidian-grad);
+    color: var(--sbt-ink-on-dark);
+    box-shadow: var(--sbt-shadow-obsidian);
+  }
+
+  .mox-proj-scroll {
+    flex: 1;
+    min-height: 160px;
+    overflow-y: auto;
+    padding: 2px 3px 4px;
+  }
+
+  .mox-proj-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .mox-proj-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px;
+    border-radius: var(--sbt-radius-inner);
+    background-color: var(--sbt-bg-elevated);
+    box-shadow: var(--sbt-shadow-ceramic);
+    transition: box-shadow 0.15s ease, transform 0.12s ease;
+  }
+
+  .mox-proj-card.is-current {
+    box-shadow: var(--sbt-shadow-tile), 0 0 0 1.5px var(--sbt-fiksiblu);
+  }
+
+  .mox-proj-thumb {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: var(--sbt-radius-control);
+    background: radial-gradient(circle at 50% 42%, rgb(232 236 244) 0%, rgb(206 214 226) 100%);
+    box-shadow: var(--sbt-shadow-well);
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+  }
+
+  .mox-proj-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .mox-proj-thumb-ph {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--sbt-ink-muted);
+  }
+
+  .mox-proj-badge {
+    position: absolute;
+    top: 7px;
+    left: 7px;
+    padding: 2px 8px;
+    border-radius: var(--sbt-radius-pill);
+    background: rgba(22, 23, 26, 0.78);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    backdrop-filter: blur(4px);
+    max-width: 65%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .mox-proj-active-pill {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    padding: 2px 8px;
+    border-radius: var(--sbt-radius-pill);
+    background: var(--sbt-suboren);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    box-shadow: var(--sbt-suboren-glow);
+  }
+
+  .mox-proj-body {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .mox-proj-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--sbt-ink-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mox-proj-meta {
+    font-size: 11px;
+    color: var(--sbt-ink-muted);
+  }
+
+  .mox-proj-actions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: auto;
+  }
+
+  .mox-proj-open {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .mox-proj-actions .sbt-icon-key {
+    width: 30px;
+    height: 30px;
+    flex: none;
+  }
+
+  .mox-proj-empty {
+    padding: 28px 16px;
+    border-radius: var(--sbt-radius-inner);
+    background-color: var(--sbt-bg-slot);
+    box-shadow: var(--sbt-shadow-well);
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--sbt-ink-muted);
+  }
+
+  .mox-proj-card.is-picked {
+    box-shadow: var(--sbt-shadow-tile), 0 0 0 2px var(--sbt-suboren);
+  }
+
+  .mox-proj-pick-btn {
+    position: absolute;
+    bottom: 7px;
+    right: 7px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 9px;
+    border: none;
+    border-radius: var(--sbt-radius-pill);
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--sbt-ink-secondary);
+    font-family: inherit;
+    font-size: 10.5px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
+    transition: background-color 0.12s ease, color 0.12s ease, transform 0.1s ease;
+  }
+
+  .mox-proj-pick-btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .mox-proj-pick-btn[aria-pressed="true"] {
+    background: var(--sbt-suboren);
+    color: #ffffff;
+  }
+
+  .mox-proj-order {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px 10px;
+    margin-top: 8px;
+    border-radius: var(--sbt-radius-inner);
+    background-color: var(--sbt-bg-slot);
+    box-shadow: var(--sbt-shadow-well);
+    flex-shrink: 0;
+  }
+
+  .mox-proj-order-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--sbt-ink-secondary);
+  }
+
+  .mox-proj-order-hint {
+    font-weight: 500;
+    color: var(--sbt-ink-muted);
+    font-size: 10.5px;
+  }
+
+  .mox-proj-order-list {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 2px 1px;
+  }
+
+  .mox-proj-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 6px 4px 5px;
+    border-radius: var(--sbt-radius-pill);
+    background-color: var(--sbt-bg-elevated);
+    box-shadow: var(--sbt-shadow-ceramic);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--sbt-ink-primary);
+    cursor: grab;
+    flex: none;
+    user-select: none;
+    transition: transform 0.1s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+  }
+
+  .mox-proj-chip:active {
+    cursor: grabbing;
+  }
+
+  .mox-proj-chip.is-dragging {
+    opacity: 0.45;
+  }
+
+  .mox-proj-chip.is-drop-target {
+    box-shadow: var(--sbt-shadow-tile), 0 0 0 2px var(--sbt-suboren);
+    transform: translateY(-1px);
+  }
+
+  .mox-proj-chip-num {
+    display: inline-grid;
+    place-items: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: var(--sbt-suboren);
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 800;
+  }
+
+  .mox-proj-chip-name {
+    max-width: 132px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .mox-proj-chip-btn {
+    border: none;
+    background: transparent;
+    color: var(--sbt-ink-muted);
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    border-radius: 999px;
+    display: inline-grid;
+    place-items: center;
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.12s ease, color 0.12s ease;
+  }
+
+  .mox-proj-chip-btn:hover:not(:disabled) {
+    background: rgba(15, 23, 42, 0.08);
+    color: var(--sbt-ink-primary);
+  }
+
+  .mox-proj-chip-btn:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+
+  .mox-proj-chip-btn.is-rm:hover {
+    background: rgba(220, 38, 38, 0.12);
+    color: #dc2626;
+  }
+
+  .mox-proj-pdfbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding-top: 10px;
+    margin-top: 8px;
+    border-top: 1px solid rgba(148, 163, 184, 0.25);
+  }
+
+  .mox-proj-pdfbar .sbt-input {
+    flex: 1 1 180px;
+    min-width: 0;
+  }
+
+  .mox-proj-pdf-btns {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .mox-proj-plain {
+    margin: 0;
+    font-size: 11.5px;
+    white-space: nowrap;
   }
 
   @media (min-width: 681px) and (max-width: 1024px) {
@@ -1272,12 +3084,12 @@
     }
 
     .mox-side {
-      width: 296px;
+      width: 276px;
       gap: 10px;
     }
 
     .mox-panel {
-      min-width: 296px;
+      min-width: 276px;
       padding: 2px 4px 14px 2px;
       gap: 10px;
     }
@@ -1326,14 +3138,71 @@
       font-size: 11px;
     }
 
+    .mox-zoom {
+      margin-left: auto;
+    }
+
     .mox-zoom .sbt-icon-key {
       width: 28px;
       height: 26px;
     }
 
-    .mox-tip {
-      font-size: 10.5px;
-      bottom: 8px;
+    .mox-tip,
+    .mox-bp-tip {
+      display: none;
+    }
+  }
+
+  @media (max-width: 960px) {
+    .mox-workspace[data-view-mode="split"] {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .mox-workspace[data-view-mode="split"] .mox-bp-pane {
+      border-right: none;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    }
+
+    .mox-bp-pane {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mox-bp-hud {
+      position: static;
+      flex: none;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 6px 8px;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.78);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+      pointer-events: auto;
+    }
+
+    .mox-bp-hud::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mox-bp-hud-group {
+      flex: none;
+      white-space: nowrap;
+      padding: 3px 5px;
+      gap: 4px;
+    }
+
+    #bpCanvas {
+      flex: 1;
+      min-height: 0;
+    }
+
+    .mox-bp-size-pop {
+      top: 46px;
+      left: 8px;
+      right: 8px;
+      max-width: calc(100% - 16px);
     }
   }
 
@@ -1359,13 +3228,17 @@
       flex-direction: column-reverse;
       flex: 1;
       min-height: 0;
-      gap: 8px;
+      gap: 6px;
       overflow: hidden;
+    }
+
+    #viewModeSwitch [data-mode="split"] {
+      display: none;
     }
 
     .mox-stage-card {
       flex: none;
-      height: clamp(220px, 41dvh, 340px);
+      height: clamp(240px, 46dvh, 390px);
     }
 
     .mox-work:has(.mox-side.is-collapsed) .mox-stage-card {
@@ -1378,9 +3251,16 @@
       gap: 6px;
     }
 
+    .mox-zoom {
+      margin-left: auto;
+    }
+
     .mox-views {
-      flex: 1;
+      order: 3;
+      flex: 1 0 100%;
       min-width: 0;
+      display: flex;
+      justify-content: flex-start;
       overflow-x: auto;
       scrollbar-width: none;
     }
@@ -1390,17 +3270,61 @@
     }
 
     .mox-views .sbt-seg-btn {
-      padding: 5px 8px;
+      flex: none;
+      padding: 5px 10px;
       font-size: 11px;
     }
 
     .mox-zoom .sbt-icon-key {
-      width: 26px;
+      width: 28px;
       height: 26px;
     }
 
     .mox-stage {
       min-height: 0;
+    }
+
+    #view,
+    #bpCanvas {
+      touch-action: none;
+    }
+
+    button,
+    select,
+    label,
+    summary {
+      touch-action: manipulation;
+    }
+
+    .sbt-input,
+    input[type="text"],
+    input[type="search"],
+    input[type="number"],
+    textarea {
+      font-size: 16px;
+    }
+
+    .mox-mobile-bar {
+      display: flex;
+      justify-content: center;
+      flex: none;
+    }
+
+    .mox-mobile-sheet-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 30px;
+      padding: 0 16px;
+      border: none;
+      border-radius: 999px;
+      background: var(--sbt-bg-elevated);
+      box-shadow: var(--sbt-shadow-ceramic);
+      color: var(--sbt-ink-secondary);
+      font: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     .mox-side {
@@ -1426,8 +3350,8 @@
     }
 
     .mox-nav .sbt-seg-btn {
-      padding: 6px 2px;
-      font-size: 11px;
+      padding: 7px 2px;
+      font-size: 11.5px;
     }
 
     .mox-panel {
@@ -1456,20 +3380,161 @@
       padding: 8px;
     }
 
-    .mox-swatches button {
-      height: 26px;
+    .mox-swatches button,
+    .mox-brand-tile,
+    .mox-mat-tile {
+      height: 32px;
     }
 
-    .mox-tip {
+    .mox-brand-select {
+      height: 32px;
+      font-size: 12px;
+    }
+
+    .mox-brand-icon-btn {
+      width: 30px;
+      height: 30px;
+    }
+
+    .mox-brand-pin-btn {
+      padding: 7px 6px;
+      font-size: 11px;
+    }
+
+    .mox-chips-grid > button {
+      min-height: 36px;
+      font-size: 11.5px;
+    }
+
+    .mox-cp {
+      width: min(300px, calc(100vw - 20px));
+      max-height: min(80dvh, 520px);
+      overflow-y: auto;
+      padding: 13px;
+    }
+
+    .mox-tip,
+    .mox-bp-tip {
       display: none;
     }
 
-    dialog.mox-dialog {
-      width: calc(100vw - 28px);
-      max-width: 400px;
-      max-height: 78dvh;
+    .mox-header-logo {
+      height: 20px;
+    }
+
+    .sbt-header-actions {
+      gap: 4px;
+    }
+
+    .sbt-header-actions .sbt-icon-key {
+      width: 30px;
+      height: 30px;
+    }
+
+    .mox-header-sep {
+      display: none;
+    }
+
+    .mox-proj-pill {
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      justify-content: center;
+      max-width: none;
+    }
+
+    .mox-proj-pill-name {
+      display: none;
+    }
+
+    .mox-proj-pill .mox-save-led {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 5px;
+      height: 5px;
+    }
+
+    .mox-save-btn {
+      width: 30px;
+      height: 30px;
+      padding: 0;
+    }
+
+    .mox-save-btn span {
+      display: none;
+    }
+
+    .sbt-header-actions .sbt-btn-fiksiblu {
+      height: 30px;
+      padding: 0 9px;
+      font-size: 11.5px;
+      gap: 4px;
+    }
+
+    dialog.mox-dialog,
+    dialog.mox-dialog.mox-projects-dialog,
+    dialog.mox-dialog.mox-catalog-dialog,
+    dialog.mox-dialog.mox-brand-dlg,
+    #credits {
+      width: calc(100vw - 16px);
+      max-width: none;
+      max-height: 88dvh;
       overflow-y: auto;
-      padding: 16px;
+      padding: 14px;
+      border-radius: 18px;
+      gap: 10px;
+    }
+
+    .mox-proj-form {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .mox-proj-form-btns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    }
+
+    .mox-proj-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .mox-proj-order-head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+    }
+
+    .mox-proj-chip {
+      padding: 5px 8px;
+    }
+
+    .mox-proj-chip-btn {
+      width: 24px;
+      height: 24px;
+      font-size: 11px;
+    }
+
+    #productCats {
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    #productCats::-webkit-scrollbar {
+      display: none;
+    }
+
+    #productCats .sbt-seg-btn {
+      flex: none;
+      white-space: nowrap;
+      padding: 6px 10px;
+    }
+
+    .mox-products {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
     }
 
     dialog.mox-dialog .sbt-modal-head {
@@ -1487,48 +3552,38 @@
     }
 
     .mox-team-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
     }
 
-    .mox-team-col {
-      gap: 8px;
-    }
-
-    .mox-dev-card {
-      padding: 10px;
-      gap: 4px;
+    .mox-studio-card {
+      padding: 12px;
+      gap: 10px;
     }
 
     .mox-dev-role {
       font-size: 9.5px;
-      padding: 2px 6px;
+      padding: 2px 7px;
     }
 
     .mox-dev-name {
-      font-size: 12.5px;
+      font-size: 13px;
     }
 
     .mox-dev-desc {
-      font-size: 10.5px;
-      line-height: 1.35;
-    }
-
-    .mox-brand-tile {
-      padding: 8px 6px;
-      gap: 4px;
+      font-size: 11px;
     }
 
     .mox-brand-slot {
-      height: 24px;
+      height: 26px;
     }
 
     .mox-brand-logo--next {
-      height: 22px;
+      height: 23px;
     }
 
     .mox-brand-logo--sub4ge {
-      height: 16px;
+      height: 17px;
     }
 
     .mox-brand-copy {
@@ -1554,27 +3609,24 @@
 
   @media (max-width: 440px) {
     .mox-header-logo {
-      height: 20px;
-    }
-
-    .sbt-brand-name {
-      font-size: 16px;
+      height: 18px;
     }
 
     .sbt-header-actions {
-      gap: 4px;
+      gap: 3px;
     }
 
-    .sbt-header-actions .sbt-icon-key {
-      width: 30px;
-      height: 30px;
+    .sbt-header-actions .sbt-icon-key,
+    .mox-proj-pill,
+    .mox-save-btn {
+      width: 27px;
+      height: 27px;
     }
 
     .sbt-header-actions .sbt-btn-fiksiblu {
-      height: 30px;
-      padding: 0 9px;
-      font-size: 11.5px;
-      gap: 5px;
+      height: 27px;
+      padding: 0 7px;
+      font-size: 11px;
     }
   }
 </style>
@@ -1591,6 +3643,16 @@
       </div>
 
       <div class="sbt-header-actions">
+        <button type="button" class="mox-proj-pill" id="btnProjects" data-act="open-projects" title="Proyek &amp; Draf Tersimpan" aria-label="Proyek dan draf tersimpan">
+          <i data-sbt-icon="folder" class="sbt-icon sbt-icon--sm"></i>
+          <span class="mox-proj-pill-name" id="activeProjectLabel">Proyek</span>
+          <span class="mox-save-led" id="saveStatusLed" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="sbt-btn-ceramic sbt-btn--sm mox-save-btn" id="btnQuickSave" data-act="save-project" title="Simpan Proyek (Ctrl+S)" aria-label="Simpan proyek">
+          <i data-sbt-icon="floppy-disk" class="sbt-icon sbt-icon--sm"></i>
+          <span>Simpan</span>
+        </button>
+        <span class="mox-header-sep" aria-hidden="true"></span>
         <button type="button" class="sbt-icon-key mox-icon-key" id="undo" data-act="undo" title="Urungkan (Ctrl+Z)" aria-label="Urungkan">
           <i data-sbt-icon="clock-counter-clockwise" class="sbt-icon sbt-icon--sm"></i>
         </button>
@@ -1603,8 +3665,10 @@
         <button type="button" class="sbt-icon-key mox-icon-key" data-act="help" title="Cara Pakai" aria-label="Cara Pakai">
           <i data-sbt-icon="info" class="sbt-icon sbt-icon--sm"></i>
         </button>
-        <button type="button" class="sbt-icon-key mox-icon-key" data-act="credits" title="Kredit Aplikasi" aria-label="Kredit Aplikasi">
-          <i data-sbt-icon="star" class="sbt-icon sbt-icon--sm"></i>
+        <button type="button" class="sbt-icon-key mox-icon-key" data-act="credits" title="Kredit &amp; Tim Pengembang" aria-label="Kredit Aplikasi">
+          <svg class="sbt-icon sbt-icon--sm" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+            <path d="M164.47,195.63a8,8,0,0,1-6.7,12.37H10.23a8,8,0,0,1-6.7-12.37,95.83,95.83,0,0,1,47.22-37.71,60,60,0,1,1,66.5,0A95.83,95.83,0,0,1,164.47,195.63Zm87.91-.15a95.87,95.87,0,0,0-47.13-37.56A60,60,0,0,0,144.7,54.59a4,4,0,0,0-1.33,6A75.83,75.83,0,0,1,147,150.53a4,4,0,0,0,1.07,5.53,112.32,112.32,0,0,1,29.85,30.83,23.92,23.92,0,0,1,3.65,16.47,4,4,0,0,0,3.95,4.64h60.3a8,8,0,0,0,7.73-5.93A8.22,8.22,0,0,0,252.38,195.48Z"/>
+          </svg>
         </button>
         <button type="button" class="sbt-btn-fiksiblu sbt-btn--sm" data-act="download" aria-label="Unduh gambar">
           <i data-sbt-icon="floppy-disk" class="sbt-icon sbt-icon--sm sbt-icon-glow-white"></i>
@@ -1624,6 +3688,7 @@
 
         <div class="sbt-banner" id="statusBanner" role="status" aria-live="polite" hidden>
           <span data-sbt-banner-text></span>
+          <button type="button" class="mox-banner-act" id="statusBannerAction" data-act="banner-action" hidden></button>
           <button type="button" class="sbt-icon-key" style="width:24px;height:24px;" data-act="dismiss-banner" aria-label="Tutup pemberitahuan">
             <i data-sbt-icon="x" class="sbt-icon sbt-icon--sm"></i>
           </button>
@@ -1632,41 +3697,208 @@
         <!-- 1. PRODUK -->
         <section class="mox-panel panel" id="tab-produk" role="tabpanel">
           <div class="sbt-sheet sbt-sheet--compact mox-card">
-            <h2 class="mox-card-title">Pilih Produk</h2>
-            <div class="sbt-segmented sbt-segmented--recessed mox-seg-row" id="productCats" role="group" aria-label="Kategori produk">
-              <button type="button" class="sbt-seg-btn is-active" data-act="cat" data-cat="all">Semua</button>
-              <button type="button" class="sbt-seg-btn" data-act="cat" data-cat="drink">Gelas</button>
-              <button type="button" class="sbt-seg-btn" data-act="cat" data-cat="box">Kemasan</button>
-              <button type="button" class="sbt-seg-btn" data-act="cat" data-cat="apparel">Baju</button>
-              <button type="button" class="sbt-seg-btn" data-act="cat" data-cat="custom">Milik Saya</button>
+            <h2 class="mox-card-title">Produk</h2>
+            <button type="button" class="mox-prod-hero-btn" data-act="open-catalog" title="Buka Katalog Semua Produk">
+              <span class="mox-prod-hero-thumb"><img id="activeProdThumb" alt=""></span>
+              <span class="mox-prod-hero-meta">
+                <span class="mox-prod-hero-cat" id="activeProdCat">Booth</span>
+                <strong class="mox-prod-hero-name" id="activeProdName">Umbul-umbul</strong>
+              </span>
+              <span class="mox-prod-hero-cta">Katalog ▾</span>
+            </button>
+            <div class="mox-cp-brand-head">
+              <span>Sering Dipakai</span>
+              <button type="button" class="mox-brand-mini-btn" data-act="open-catalog" data-cat="custom" title="Unggah model 3D (.glb) milik sendiri">+ Model .GLB</button>
             </div>
-            <div class="mox-products" id="products"></div>
+            <div class="mox-prod-quick" id="prodQuickStrip"></div>
           </div>
 
-          <div class="sbt-sheet sbt-sheet--compact mox-card">
-            <h2 class="mox-card-title">Model 3D Sendiri (.glb)</h2>
-            <label class="mox-line-row"><span>Cara tempel desain</span>
-              <select id="glbMode" class="sbt-native-select" aria-label="Cara tempel desain pada model sendiri">
-                <option value="cyl">Melingkar badan (mug, botol)</option>
-                <option value="top">Permukaan atas (piring)</option>
-                <option value="uv">Peta UV model (baju, kemasan)</option>
-              </select>
-            </label>
-            <label class="mox-line-row"><span>Tinggi asli (cm)</span>
-              <input type="number" id="glbCm" min="1" max="500" step="0.5" value="10" style="width:80px" aria-label="Tinggi asli produk dalam cm">
-            </label>
-            <button type="button" class="sbt-btn-obsidian sbt-btn--sm sbt-btn--block" data-act="pick-glb">Unggah File GLB</button>
-            <label class="mox-line-row"><span>Nama grup</span>
-              <input type="text" id="glbGroup" class="sbt-input" maxlength="20" placeholder="Milik Saya" style="width:150px" aria-label="Nama grup model sendiri">
-            </label>
-            <ul class="mox-layers" id="glbList"></ul>
-            <p class="mox-note">File dibuka langsung di browser ini dan tidak dikirim ke server mana pun. Model hilang saat halaman dimuat ulang.</p>
+          <div class="sbt-sheet sbt-sheet--compact mox-card" data-if="model.custom">
+            <div class="mox-cp-brand-head">
+              <span>Model 3D Sendiri (.glb)</span>
+              <button type="button" class="mox-brand-mini-btn" data-act="open-catalog" data-cat="custom">Kelola GLB</button>
+            </div>
+          </div>
+
+          <div class="sbt-sheet sbt-sheet--compact mox-card" data-if="model.id=umbul-umbul">
+            <h2 class="mox-card-title">Bentuk &amp; Ukuran Umbul-umbul</h2>
+            <div class="mox-stack">
+              <div class="mox-cp-brand-head"><span>Bentuk Potongan</span></div>
+              <div class="mox-chips-grid" data-chips="banner.shape">
+                <button type="button" data-v="lengkung">Lengkung Atas</button>
+                <button type="button" data-v="kotak">Kotak</button>
+                <button type="button" data-v="layur">Layur</button>
+                <button type="button" data-v="trapesium">Trapesium</button>
+              </div>
+              <div class="mox-cp-brand-head"><span>Panjang Tiang &amp; Kain</span></div>
+              <div class="mox-chips-grid mox-chips-grid--3" data-chips="banner.lengthCm" data-type="num">
+                <button type="button" data-v="200">2 m</button>
+                <button type="button" data-v="300">3 m</button>
+                <button type="button" data-v="400">4 m</button>
+              </div>
+              <div class="mox-cp-brand-head"><span>Lebar Kain</span></div>
+              <div class="mox-chips-grid mox-chips-grid--3" data-chips="banner.widthCm" data-type="num">
+                <button type="button" data-v="60">60 cm</button>
+                <button type="button" data-v="80">80 cm</button>
+                <button type="button" data-v="90">90 cm</button>
+              </div>
+              <div class="mox-cp-brand-head"><span>Sisi Cetak</span></div>
+              <div class="mox-chips-grid mox-chips-grid--3" data-chips="banner.doubleSide">
+                <button type="button" data-v="same" title="1 desain dicetak bolak-balik sama &amp; terbaca normal di kedua sisi">2 Sisi Sama</button>
+                <button type="button" data-v="diff" title="Desain 2 pola berdampingan di 2D untuk depan &amp; belakang berbeda">2 Sisi Beda</button>
+                <button type="button" data-v="mirror" title="Cetak 1 sisi tembus kain (sisi belakang cermin)">1 Sisi</button>
+              </div>
+              <div class="mox-two" data-if="banner.doubleSide=diff">
+                <button type="button" class="sbt-btn-ceramic sbt-btn--sm" data-act="banner-copy-back" title="Salin elemen sisi depan ke sisi belakang">Salin Depan &rarr; Blkg</button>
+                <button type="button" class="sbt-btn-ceramic sbt-btn--sm" data-act="banner-flip-view" title="Putar pratinjau 3D antara sisi depan &amp; belakang">Putar Depan/Blkg</button>
+              </div>
+              <label class="sbt-check mox-check-row">
+                <input type="checkbox" data-k="banner.wind">
+                <span class="sbt-check-box sbt-check-box--compact"><i data-sbt-icon="check" class="sbt-icon sbt-icon--sm"></i></span>
+                <span>Efek kibaran angin</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="sbt-sheet sbt-sheet--compact mox-card" data-if="model.k3">
+            <h2 class="mox-card-title">Spesifikasi &amp; Tiang K3</h2>
+            <div class="mox-stack">
+              <div data-if="model.id=k3-plang" class="mox-stack">
+                <div class="mox-cp-brand-head"><span>Orientasi Papan</span></div>
+                <div class="mox-chips-grid" data-chips="k3.orient">
+                  <button type="button" data-v="portrait">Portrait (Tegak)</button>
+                  <button type="button" data-v="landscape">Landscape (Lebar)</button>
+                </div>
+                <div class="mox-cp-brand-head"><span>Ukuran Standar K3 (cm)</span></div>
+                <div class="mox-chips-grid" data-chips="k3.sizeKey">
+                  <button type="button" data-v="40x50" title="Titik Kumpul Indoor">40 × 50</button>
+                  <button type="button" data-v="40x60" title="Rambu Standar">40 × 60</button>
+                  <button type="button" data-v="60x90" title="Titik Kumpul Outdoor">60 × 90</button>
+                  <button type="button" data-v="80x120" title="Papan Informasi K3 Sedang">80 × 120</button>
+                  <button type="button" data-v="120x240" title="Papan Proyek / HSE Board">120 × 240</button>
+                </div>
+                <div class="mox-cp-brand-head"><span>Pemasangan Tiang</span></div>
+                <div class="mox-chips-grid mox-chips-grid--3" data-chips="k3.mount">
+                  <button type="button" data-v="none" title="Pelat papan saja tanpa tiang">Plang Saja</button>
+                  <button type="button" data-v="single">1 Tiang</button>
+                  <button type="button" data-v="double">2 Tiang</button>
+                </div>
+              </div>
+
+              <div data-if="model.id=k3-segitiga|k3-bulat" class="mox-stack">
+                <div class="mox-cp-brand-head"><span>Ukuran Standar (cm)</span></div>
+                <div class="mox-chips-grid mox-chips-grid--3" data-chips="k3.sizeCm" data-type="num">
+                  <button type="button" data-v="30">30 cm</button>
+                  <button type="button" data-v="40">40 cm</button>
+                  <button type="button" data-v="60">60 cm</button>
+                  <button type="button" data-v="75" data-if="model.id=k3-segitiga">75 cm</button>
+                  <button type="button" data-v="90">90 cm</button>
+                </div>
+                <div class="mox-cp-brand-head"><span>Pemasangan Tiang</span></div>
+                <div class="mox-chips-grid" data-chips="k3.mount">
+                  <button type="button" data-v="none" title="Pelat papan saja tanpa tiang">Plang Saja</button>
+                  <button type="button" data-v="single">Dengan Tiang</button>
+                </div>
+              </div>
+
+              <div data-if="model.id=spanduk-ring" class="mox-stack">
+                <div class="mox-cp-brand-head"><span>Ukuran Spanduk (cm)</span></div>
+                <div class="mox-chips-grid" data-chips="k3.spandukKey">
+                  <button type="button" data-v="100x200">100 × 200 (1×2 m)</button>
+                  <button type="button" data-v="100x300">100 × 300 (1×3 m)</button>
+                  <button type="button" data-v="150x300">150 × 300 (1,5×3 m)</button>
+                  <button type="button" data-v="200x400">200 × 400 (2×4 m)</button>
+                </div>
+                <div class="mox-cp-brand-head"><span>Ring Mata Ayam</span></div>
+                <div class="mox-chips-grid mox-chips-grid--3" data-chips="k3.eyelets">
+                  <button type="button" data-v="auto" title="Ring keliling tiap ±50 cm">Keliling (±50cm)</button>
+                  <button type="button" data-v="corners" title="4 ring di tiap sudut">4 Sudut</button>
+                  <button type="button" data-v="none" title="Tanpa ring mata ayam">Tanpa Ring</button>
+                </div>
+              </div>
+
+              <div data-if="model.id=k3-aframe" class="mox-stack">
+                <div class="mox-cp-brand-head"><span>Ukuran Papan Lipat</span></div>
+                <div class="mox-chips-grid" data-chips="k3.aframeKey">
+                  <button type="button" data-v="30x60">30 × 60 cm</button>
+                  <button type="button" data-v="45x75">45 × 75 cm</button>
+                </div>
+                <div class="mox-cp-brand-head"><span>Sisi Cetak</span></div>
+                <div class="mox-chips-grid" data-chips="k3.doubleSide">
+                  <button type="button" data-v="same">2 Sisi Sama</button>
+                  <button type="button" data-v="diff">2 Sisi Beda</button>
+                </div>
+                <div class="mox-two" data-if="k3.doubleSide=diff">
+                  <button type="button" class="sbt-btn-ceramic sbt-btn--sm" data-act="banner-copy-back">Salin Depan &rarr; Blkg</button>
+                  <button type="button" class="sbt-btn-ceramic sbt-btn--sm" data-act="banner-flip-view">Putar Depan/Blkg</button>
+                </div>
+              </div>
+
+              <div data-if="model.id=k3-bendera" class="mox-stack">
+                <div class="mox-cp-brand-head"><span>Ukuran Bendera (SK Menaker)</span></div>
+                <div class="mox-chips-grid mox-chips-grid--3" data-chips="k3.flagKey">
+                  <button type="button" data-v="60x90">60 × 90 cm</button>
+                  <button type="button" data-v="90x135" title="Standar Baku SK Menaker 1135/1987">90 × 135 cm</button>
+                  <button type="button" data-v="120x180">120 × 180 cm</button>
+                </div>
+                <div class="mox-cp-brand-head"><span>Sisi Cetak</span></div>
+                <div class="mox-chips-grid mox-chips-grid--3" data-chips="k3.doubleSide">
+                  <button type="button" data-v="same">2 Sisi Sama</button>
+                  <button type="button" data-v="diff">2 Sisi Beda</button>
+                  <button type="button" data-v="mirror">1 Sisi</button>
+                </div>
+                <div class="mox-two" data-if="k3.doubleSide=diff">
+                  <button type="button" class="sbt-btn-ceramic sbt-btn--sm" data-act="banner-copy-back">Salin Depan &rarr; Blkg</button>
+                  <button type="button" class="sbt-btn-ceramic sbt-btn--sm" data-act="banner-flip-view">Putar Depan/Blkg</button>
+                </div>
+                <div class="mox-cp-brand-head"><span>Pemasangan Tiang</span></div>
+                <div class="mox-chips-grid" data-chips="k3.mount">
+                  <button type="button" data-v="single">Dengan Tiang</button>
+                  <button type="button" data-v="none">Kain Saja</button>
+                </div>
+                <label class="sbt-check mox-check-row">
+                  <input type="checkbox" data-k="k3.wind">
+                  <span class="sbt-check-box sbt-check-box--compact"><i data-sbt-icon="check" class="sbt-icon sbt-icon--sm"></i></span>
+                  <span>Efek kibaran angin</span>
+                </label>
+              </div>
+
+              <div data-if="model.id=k3-plang|k3-segitiga|k3-bulat" class="mox-stack">
+                <div data-if="k3.mount!=none" class="mox-stack">
+                  <div class="mox-cp-brand-head"><span>Model &amp; Tinggi Tiang</span></div>
+                  <div class="mox-chips-grid" data-chips="k3.poleStyle">
+                    <button type="button" data-v="round">Pipa Bulat</button>
+                    <button type="button" data-v="square">Hollow Kotak</button>
+                  </div>
+                  <div class="mox-chips-grid mox-chips-grid--3" data-chips="k3.poleCm" data-type="num">
+                    <button type="button" data-v="150">150 cm</button>
+                    <button type="button" data-v="180">180 cm</button>
+                    <button type="button" data-v="200">200 cm</button>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div class="sbt-sheet sbt-sheet--compact mox-card">
             <h2 class="mox-card-title">Warna Produk</h2>
             <div class="mox-swatches" id="bodySwatches"></div>
-            <label class="mox-line-row"><span>Warna bebas (Hue)</span><button type="button" class="mox-color-btn" data-color="colors.body" data-title="Warna Produk" data-def="#ffffff"></button></label>
+            <div class="mox-cp-brands" id="brandProductWrap">
+              <div class="mox-cp-brand-head">
+                <span>Palet Brand</span>
+                <div class="mox-brand-ctrl">
+                  <select id="prodBrandSelect" class="mox-brand-select" aria-label="Pilih palet brand"></select>
+                  <button type="button" class="mox-brand-icon-btn" id="btnProdPin" title="Sematkan ke akses cepat (maks. 3)">★</button>
+                  <button type="button" class="mox-brand-icon-btn" id="btnProdManage" title="Kelola daftar &amp; visibilitas brand">
+                    <i data-sbt-icon="sliders-horizontal" class="sbt-icon sbt-icon--sm"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="mox-brand-pins" id="prodBrandPins"></div>
+              <div class="mox-brand-swatches" id="prodBrandSwatches"></div>
+              <div class="mox-brand-caption" id="prodBrandCap"></div>
+            </div>
+            <label class="mox-line-row" data-if="model.id!=tenda-piramid-3x3"><span>Warna bebas (Hue)</span><button type="button" class="mox-color-btn" data-color="colors.body" data-title="Warna Produk" data-def="#ffffff"></button></label>
 
             <div data-if="model.twoTone" class="mox-stack">
               <label class="sbt-check mox-check-row">
@@ -1750,28 +3982,37 @@
           </div>
 
           <div class="sbt-sheet sbt-sheet--compact mox-card">
-            <h2 class="mox-card-title">Bahan Permukaan</h2>
-            <div class="mox-chips-grid" id="finishes" data-chips="finish.preset"></div>
-            <details class="mox-details">
-              <summary>Atur bahan sendiri <i data-sbt-icon="caret-down" class="sbt-icon sbt-icon--sm"></i></summary>
-              <div class="mox-details-body">
-                <label class="mox-range"><span>Kilap</span><output></output><input type="range" data-k="finish.gloss" data-fmt="pct" min="0" max="1" step="0.01" title="Klik 2x untuk reset"></label>
-                <label class="mox-range"><span>Efek logam</span><output></output><input type="range" data-k="finish.metal" data-fmt="pct" min="0" max="1" step="0.01" title="Klik 2x untuk reset"></label>
-                <label class="mox-range"><span>Glasir bening</span><output></output><input type="range" data-k="finish.coat" data-fmt="pct" min="0" max="1" step="0.01" title="Klik 2x untuk reset"></label>
+            <h2 class="mox-card-title">Material &amp; Tekstur</h2>
+            <div class="mox-cp-brands">
+              <div class="mox-cp-brand-head">
+                <span>Bahan Permukaan</span>
               </div>
-            </details>
-          </div>
+              <div class="mox-mat-swatches" id="finishSwatches" data-chips="finish.preset" role="group" aria-label="Pilih bahan permukaan"></div>
+              <div class="mox-brand-caption" id="finishCap"></div>
+              <details class="mox-details" style="margin-top:2px">
+                <summary>Atur bahan sendiri <i data-sbt-icon="caret-down" class="sbt-icon sbt-icon--sm"></i></summary>
+                <div class="mox-details-body">
+                  <label class="mox-range"><span>Kilap</span><output></output><input type="range" data-k="finish.gloss" data-fmt="pct" min="0" max="1" step="0.01" title="Klik 2x untuk reset"></label>
+                  <label class="mox-range"><span>Efek logam</span><output></output><input type="range" data-k="finish.metal" data-fmt="pct" min="0" max="1" step="0.01" title="Klik 2x untuk reset"></label>
+                  <label class="mox-range"><span>Glasir bening</span><output></output><input type="range" data-k="finish.coat" data-fmt="pct" min="0" max="1" step="0.01" title="Klik 2x untuk reset"></label>
+                </div>
+              </details>
+            </div>
 
-          <div class="sbt-sheet sbt-sheet--compact mox-card">
-            <h2 class="mox-card-title">Tekstur</h2>
-            <div class="mox-chips-grid" id="textures" data-chips="texture.preset"></div>
-            <details class="mox-details" data-if="texture.preset!=none">
-              <summary>Atur tekstur <i data-sbt-icon="caret-down" class="sbt-icon sbt-icon--sm"></i></summary>
-              <div class="mox-details-body">
-                <label class="mox-range"><span>Kedalaman</span><output></output><input type="range" data-k="texture.strength" data-fmt="pct" min="0" max="1" step="0.02" title="Klik 2x untuk reset"></label>
-                <label class="mox-range"><span>Ukuran serat</span><output></output><input type="range" data-k="texture.scale" data-fmt="mul" min="2" max="16" step="0.5" title="Klik 2x untuk reset"></label>
+            <div class="mox-cp-brands">
+              <div class="mox-cp-brand-head">
+                <span>Tekstur Permukaan</span>
               </div>
-            </details>
+              <div class="mox-mat-swatches" id="textureSwatches" data-chips="texture.preset" role="group" aria-label="Pilih tekstur permukaan"></div>
+              <div class="mox-brand-caption" id="textureCap"></div>
+              <details class="mox-details" data-if="texture.preset!=none" style="margin-top:2px">
+                <summary>Atur tekstur <i data-sbt-icon="caret-down" class="sbt-icon sbt-icon--sm"></i></summary>
+                <div class="mox-details-body">
+                  <label class="mox-range"><span>Kedalaman</span><output></output><input type="range" data-k="texture.strength" data-fmt="pct" min="0" max="1" step="0.02" title="Klik 2x untuk reset"></label>
+                  <label class="mox-range"><span>Ukuran serat</span><output></output><input type="range" data-k="texture.scale" data-fmt="mul" min="2" max="16" step="0.5" title="Klik 2x untuk reset"></label>
+                </div>
+              </details>
+            </div>
           </div>
 
           <button type="button" class="sbt-btn-obsidian sbt-btn--block" data-act="tab" data-tab="desain">
@@ -1804,14 +4045,36 @@
                 <span>Teks</span>
               </button>
             </div>
-            <p class="mox-note">Seret gambar ke produk atau tempel dengan <kbd>Ctrl</kbd>+<kbd>V</kbd>.</p>
+            <div class="mox-cp-brand-head"><span>Tambah Bentuk 2D</span></div>
+            <div class="mox-chips-grid mox-chips-grid--3">
+              <button type="button" data-act="add-shape" data-shape="rect">Kotak</button>
+              <button type="button" data-act="add-shape" data-shape="ellipse">Bulat</button>
+              <button type="button" data-act="add-shape" data-shape="triangle">Segitiga</button>
+              <button type="button" data-act="add-shape" data-shape="star">Bintang</button>
+              <button type="button" data-act="add-shape" data-shape="line">Garis</button>
+            </div>
+            <details class="mox-details" id="ornamentDrawer">
+              <summary>Ornamen Vektor &amp; Batik <i data-sbt-icon="caret-down" class="sbt-icon sbt-icon--sm"></i></summary>
+              <div class="mox-details-body">
+                <div class="mox-cp-brand-head">
+                  <span>Pilih Motif</span>
+                  <span class="mox-brand-caption" id="ornamentCap">Semua motif</span>
+                </div>
+                <div class="mox-brand-tabs" id="ornamentCats"></div>
+                <div class="mox-orn-grid" id="ornamentGrid"></div>
+              </div>
+            </details>
+            <p class="mox-note">Seret gambar ke produk, tempel (<kbd>Ctrl</kbd>+<kbd>V</kbd>), atau gambar bentuk di mode 2D.</p>
           </div>
 
           <div class="sbt-sheet sbt-sheet--compact mox-card">
-            <h2 class="mox-card-title">Elemen Desain</h2>
+            <div class="mox-card-head">
+              <h2 class="mox-card-title">Elemen Desain</h2>
+              <button type="button" class="mox-proj-mini" id="btnSelectAll" data-act="select-all" hidden title="Pilih semua elemen (Ctrl+A)">Pilih Semua</button>
+            </div>
             <ul class="mox-layers" id="layers"></ul>
             <p class="mox-note" id="noLayers">Belum ada desain. Unggah gambar atau tambah teks.</p>
-            <p class="mox-note" data-if="!layer" id="pickHint">Pilih elemen di atas atau klik langsung pada produk.</p>
+            <p class="mox-note" data-if="!anySel" id="pickHint">Pilih di atas atau klik produk (<kbd>Shift</kbd>+klik untuk banyak).</p>
           </div>
 
           <div class="sbt-sheet sbt-sheet--compact mox-card">
@@ -1847,6 +4110,53 @@
                 <span data-sbt-btn-text>Acak Ulang</span>
               </button>
             </div>
+          </div>
+
+          <div class="sbt-sheet sbt-sheet--compact mox-card" data-if="multiSel">
+            <div class="mox-card-head">
+              <h2 class="mox-card-title" id="multiCountLabel">2 Elemen Dipilih</h2>
+              <button type="button" class="mox-proj-mini" data-act="clear-selection">Batalkan</button>
+            </div>
+            <p class="mox-note" data-if="pattern.on">Posisi dan ukuran diatur oleh <b>Susun &amp; Motif</b> di atas.</p>
+            <div data-if="!pattern.on" class="mox-stack">
+              <div class="mox-cp-brand-head"><span>Perataan Grup</span></div>
+              <div class="mox-chips-grid mox-chips-grid--3">
+                <button type="button" data-act="group-align" data-align="left">Kiri</button>
+                <button type="button" data-act="group-align" data-align="center-x">Tengah H</button>
+                <button type="button" data-act="group-align" data-align="right">Kanan</button>
+                <button type="button" data-act="group-align" data-align="top">Atas</button>
+                <button type="button" data-act="group-align" data-align="center-y">Tengah V</button>
+                <button type="button" data-act="group-align" data-align="bottom">Bawah</button>
+              </div>
+              <div class="mox-cp-brand-head"><span>Skala Grup</span></div>
+              <div class="mox-two">
+                <button type="button" class="sbt-btn-ceramic sbt-btn--sm" data-act="group-scale" data-factor="0.9">Perkecil (-10%)</button>
+                <button type="button" class="sbt-btn-ceramic sbt-btn--sm" data-act="group-scale" data-factor="1.111111">Perbesar (+11%)</button>
+              </div>
+              <div class="mox-cp-brand-head"><span>Grup &amp; Ornamen Tersimpan</span></div>
+              <div class="mox-two">
+                <button type="button" class="sbt-btn-ceramic sbt-btn--sm" id="btnGroupMake" data-act="group-make" title="Gabung elemen dipilih jadi 1 grup (Ctrl+G)">Gabung Grup</button>
+                <button type="button" class="sbt-btn-ceramic sbt-btn--sm" id="btnGroupUngroup" data-act="group-ungroup" title="Pisah grup jadi elemen terpisah (Ctrl+U)">Pisah Grup</button>
+              </div>
+              <button type="button" class="sbt-btn-ceramic sbt-btn--sm sbt-btn--block" data-act="save-group-ornament" title="Simpan kombinasi ini ke Ornamen Saya agar bisa dipakai ulang di produk mana pun">
+                <i data-sbt-icon="bookmark-simple" class="sbt-icon sbt-icon--sm"></i>
+                <span>Simpan ke Ornamen Saya</span>
+              </button>
+            </div>
+            <div class="mox-two">
+              <button type="button" class="sbt-btn-ceramic sbt-btn--sm" data-act="group-up">Majukan</button>
+              <button type="button" class="sbt-btn-ceramic sbt-btn--sm" data-act="group-down">Mundurkan</button>
+              <button type="button" class="sbt-btn-ceramic sbt-btn--sm" data-act="copy-selected" title="Salin elemen dipilih (Ctrl+C)">Salin</button>
+              <button type="button" class="sbt-btn-ceramic sbt-btn--sm" data-act="group-dup" title="Gandakan langsung (Ctrl+D)">
+                <i data-sbt-icon="copy" class="sbt-icon sbt-icon--sm"></i>
+                <span>Gandakan</span>
+              </button>
+            </div>
+            <button type="button" class="sbt-btn-ceramic sbt-btn--sm sbt-btn--block" data-act="group-lock">Kunci / Buka Kunci</button>
+            <button type="button" class="sbt-btn-quiet sbt-btn--sm sbt-btn--block" data-act="group-del" style="color:var(--sbt-suboren);">
+              <i data-sbt-icon="trash" class="sbt-icon sbt-icon--sm"></i>
+              <span>Hapus Semua Dipilih</span>
+            </button>
           </div>
 
           <div class="sbt-sheet sbt-sheet--compact mox-card" data-if="layer">
@@ -1892,6 +4202,75 @@
               </div>
             </div>
 
+            <div data-if="layer.type=shape" class="mox-stack">
+              <h2 class="mox-card-title">Bentuk &amp; Gaya 2D</h2>
+              <div class="mox-chips-grid mox-chips-grid--3" data-chips="layer.shape" data-if="layer.shape!=ornament">
+                <button type="button" data-v="rect">Kotak</button>
+                <button type="button" data-v="ellipse">Bulat</button>
+                <button type="button" data-v="triangle">Segitiga</button>
+                <button type="button" data-v="star">Bintang</button>
+                <button type="button" data-v="line">Garis</button>
+              </div>
+              <div data-if="layer.shape=ornament" class="mox-line-row">
+                <span id="ornamentActiveName">Ornamen Vektor</span>
+                <button type="button" class="mox-proj-mini" data-act="browse-ornaments">Tambah Motif Lain</button>
+              </div>
+              <div data-if="layer.shape!=line" class="mox-stack">
+                <div class="sbt-segmented sbt-segmented--recessed mox-seg-row" data-chips="layer.fillMode">
+                  <button type="button" class="sbt-seg-btn" data-v="solid">Solid</button>
+                  <button type="button" class="sbt-seg-btn" data-v="gradient">Gradien</button>
+                  <button type="button" class="sbt-seg-btn" data-v="none">Kosong</button>
+                </div>
+                <label class="mox-line-row" data-if="layer.fillMode!=none">
+                  <span data-if="layer.fillMode=solid">Warna isi</span>
+                  <span data-if="layer.fillMode=gradient">Warna 1</span>
+                  <button type="button" class="mox-color-btn" data-color="layer.fillColor" data-title="Warna Isi" data-def="#003380"></button>
+                </label>
+                <label class="mox-line-row" data-if="layer.fillMode=gradient">
+                  <span>Warna 2</span>
+                  <button type="button" class="mox-color-btn" data-color="layer.fillColor2" data-title="Warna Gradien 2" data-def="#FF6600"></button>
+                </label>
+                <label class="mox-range" data-if="layer.fillMode=gradient"><span>Arah gradien</span><output></output><input type="range" data-k="layer.gradAngle" data-fmt="deg" min="0" max="360" step="5" title="Klik 2x untuk reset"></label>
+                <label class="mox-range" data-if="layer.shape=rect"><span>Sudut membulat</span><output></output><input type="range" data-k="layer.radius" data-fmt="pct" min="0" max="1" step="0.02" title="Klik 2x untuk reset"></label>
+              </div>
+              <label class="mox-range"><span>Tebal garis</span><output></output><input type="range" data-k="layer.stroke" data-fmt="pct" min="0" max="0.4" step="0.005" title="Klik 2x untuk reset"></label>
+              <label class="mox-line-row">
+                <span>Warna garis</span>
+                <button type="button" class="mox-color-btn" data-color="layer.strokeColor" data-title="Warna Garis" data-def="#14171F"></button>
+              </label>
+              <label class="sbt-check mox-check-row">
+                <input type="checkbox" data-k="layer.dashed">
+                <span class="sbt-check-box sbt-check-box--compact"><i data-sbt-icon="check" class="sbt-icon sbt-icon--sm"></i></span>
+                <span>Garis putus-putus</span>
+              </label>
+            </div>
+
+            <div data-if="layer.type!=shape" class="mox-stack">
+              <label class="sbt-check mox-check-row" title="Potong gambar/teks mengikuti bentuk di bawahnya">
+                <input type="checkbox" data-k="layer.clipBelow">
+                <span class="sbt-check-box sbt-check-box--compact"><i data-sbt-icon="check" class="sbt-icon sbt-icon--sm"></i></span>
+                <span>Clipping Mask (ikut bentuk bawah)</span>
+              </label>
+            </div>
+
+            <div data-if="model.id=tenda-piramid-3x3" class="mox-stack">
+              <div data-if="!pattern.on" class="mox-stack">
+                <h2 class="mox-card-title">Simetri Sisi Tenda</h2>
+                <div class="sbt-segmented sbt-segmented--recessed mox-seg-row" data-chips="layer.mirror" data-def="none">
+                  <button type="button" class="sbt-seg-btn" data-v="none">1 Sisi</button>
+                  <button type="button" class="sbt-seg-btn" data-v="2way" title="Cermin 2 sisi berhadapan (180°)">2 Sisi</button>
+                  <button type="button" class="sbt-seg-btn" data-v="4way" title="Otomatis putar &amp; pasang ke 4 sisi tenda secara presisi">4 Sisi</button>
+                </div>
+                <div data-if="layer.mirror=2way|4way" class="mox-stack">
+                  <p class="mox-note">Geser, ubah ukuran, atau putar desain utama — sisi lainnya otomatis mengikuti presisi.</p>
+                  <button type="button" class="sbt-btn-ceramic sbt-btn--sm sbt-btn--block" data-act="split-mirror">
+                    <i data-sbt-icon="squares-four" class="sbt-icon sbt-icon--sm"></i>
+                    <span>Pisahkan Jadi Layer Terpisah</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
             <p class="mox-note" data-if="pattern.on">Posisi dan ukuran diatur oleh <b>Susun &amp; Motif</b> di atas.</p>
 
             <div data-if="!pattern.on" class="mox-stack">
@@ -1913,12 +4292,21 @@
                   <span data-if="model.mode=cyl">Melingkar</span><span data-if="model.mode!=cyl">Penuhi</span>
                 </button>
               </div>
+              <div class="mox-cp-brand-head"><span>Perataan Cepat</span></div>
+              <div class="mox-chips-grid mox-chips-grid--3">
+                <button type="button" data-act="align" data-align="left">Kiri</button>
+                <button type="button" data-act="align" data-align="center-x">Tengah H</button>
+                <button type="button" data-act="align" data-align="right">Kanan</button>
+                <button type="button" data-act="align" data-align="top">Atas</button>
+                <button type="button" data-act="align" data-align="center-y">Tengah V</button>
+                <button type="button" data-act="align" data-align="bottom">Bawah</button>
+              </div>
 
               <h2 class="mox-card-title">Ukuran &amp; Posisi</h2>
               <label class="mox-range"><span>Ukuran</span><output></output><input type="range" data-k="layer.size" data-fmt="pct" min="0.03" max="1.6" step="0.005" title="Klik 2x untuk reset"></label>
               <label class="mox-range" data-if="model.mode=cyl"><span>Geser keliling</span><output></output><input type="range" data-k="layer.x" data-fmt="turn" min="0" max="1" step="0.002" title="Klik 2x untuk reset"></label>
-              <label class="mox-range" data-if="model.mode!=cyl"><span>Geser kiri / kanan</span><output></output><input type="range" data-k="layer.x" data-fmt="pct" min="0" max="1" step="0.002" title="Klik 2x untuk reset"></label>
-              <label class="mox-range"><span data-if="model.mode=cyl">Naik / turun</span><span data-if="model.mode=top">Depan / belakang</span><span data-if="model.mode=uv">Naik / turun</span><output></output><input type="range" data-k="layer.y" data-fmt="pct" min="0" max="1" step="0.002" title="Klik 2x untuk reset"></label>
+              <label class="mox-range" data-if="model.mode!=cyl"><span>Geser kiri / kanan</span><output></output><input type="range" data-k="layer.x" data-fmt="pct" min="-0.5" max="1.5" step="0.005" title="Klik 2x untuk reset"></label>
+              <label class="mox-range"><span data-if="model.mode=cyl">Naik / turun</span><span data-if="model.mode=top">Depan / belakang</span><span data-if="model.mode=uv">Naik / turun</span><output></output><input type="range" data-k="layer.y" data-fmt="pct" min="-0.5" max="1.5" step="0.005" title="Klik 2x untuk reset"></label>
               <label class="mox-range"><span>Putar</span><output></output><input type="range" data-k="layer.rot" data-fmt="deg" min="-180" max="180" step="1" title="Klik 2x untuk reset"></label>
             </div>
 
@@ -1948,6 +4336,8 @@
                 <i data-sbt-icon="caret-down" class="sbt-icon sbt-icon--sm"></i>
                 <span>Turun</span>
               </button>
+              <button type="button" class="sbt-btn-ceramic sbt-btn--sm" data-act="layer-top">Paling Atas</button>
+              <button type="button" class="sbt-btn-ceramic sbt-btn--sm" data-act="layer-bottom">Paling Bawah</button>
             </div>
 
             <details class="mox-details" data-if="layer.type=image">
@@ -1975,24 +4365,38 @@
               </div>
             </details>
 
-            <details class="mox-details" data-if="!pattern.on">
-              <summary>Pola berulang <i data-sbt-icon="caret-down" class="sbt-icon sbt-icon--sm"></i></summary>
-              <div class="mox-details-body">
-                <label class="sbt-check mox-check-row">
-                  <input type="checkbox" data-k="layer.tile">
-                  <span class="sbt-check-box sbt-check-box--compact"><i data-sbt-icon="check" class="sbt-icon sbt-icon--sm"></i></span>
-                  <span>Ulangi di seluruh permukaan</span>
-                </label>
-                <div data-if="layer.tile" class="mox-stack">
-                  <label class="mox-range"><span>Jarak pola</span><output></output><input type="range" data-k="layer.gap" data-fmt="pct" min="0" max="2" step="0.02" title="Klik 2x untuk reset"></label>
-                  <label class="sbt-check mox-check-row">
-                    <input type="checkbox" data-k="layer.brick">
-                    <span class="sbt-check-box sbt-check-box--compact"><i data-sbt-icon="check" class="sbt-icon sbt-icon--sm"></i></span>
-                    <span>Susun selang-seling</span>
-                  </label>
-                </div>
+            <div data-if="!pattern.on" class="mox-stack">
+              <h2 class="mox-card-title">Susun Pola (Grid &amp; Tangga)</h2>
+              <div class="sbt-segmented sbt-segmented--recessed mox-seg-row" data-chips="layer.tileMode" data-def="none">
+                <button type="button" class="sbt-seg-btn" data-v="none">Tunggal</button>
+                <button type="button" class="sbt-seg-btn" data-v="grid" title="Susun kisi Kolom × Baris (mis. 2×6)">Kisi</button>
+                <button type="button" class="sbt-seg-btn" data-v="step" title="Susun miring berundak seperti tangga">Tangga</button>
+                <button type="button" class="sbt-seg-btn" data-v="full" title="Ulangi memenuhi seluruh permukaan">Penuh</button>
               </div>
-            </details>
+              <div data-if="layer.tileMode=grid|step" class="mox-stack">
+                <div class="mox-bp-size-row">
+                  <span>Kolom × Baris:</span>
+                  <input type="number" class="mox-bp-num" data-k="layer.cols" min="1" max="16" step="1" aria-label="Jumlah kolom">
+                  <span>×</span>
+                  <input type="number" class="mox-bp-num" data-k="layer.rows" min="1" max="16" step="1" aria-label="Jumlah baris">
+                </div>
+                <label class="mox-range"><span>Jarak motif</span><output></output><input type="range" data-k="layer.gap" data-fmt="pct" min="-0.25" max="1.2" step="0.02" title="Klik 2x untuk reset"></label>
+                <label class="mox-range" data-if="layer.tileMode=step"><span>Undakan tangga</span><output></output><input type="range" data-k="layer.stepShift" data-fmt="mul" min="-1.5" max="1.5" step="0.1" title="Klik 2x untuk reset"></label>
+                <label class="sbt-check mox-check-row" data-if="layer.tileMode=grid">
+                  <input type="checkbox" data-k="layer.brick">
+                  <span class="sbt-check-box sbt-check-box--compact"><i data-sbt-icon="check" class="sbt-icon sbt-icon--sm"></i></span>
+                  <span>Susun selang-seling</span>
+                </label>
+              </div>
+              <div data-if="layer.tileMode=full" class="mox-stack">
+                <label class="mox-range"><span>Jarak pola</span><output></output><input type="range" data-k="layer.gap" data-fmt="pct" min="-0.2" max="2" step="0.02" title="Klik 2x untuk reset"></label>
+                <label class="sbt-check mox-check-row">
+                  <input type="checkbox" data-k="layer.brick">
+                  <span class="sbt-check-box sbt-check-box--compact"><i data-sbt-icon="check" class="sbt-icon sbt-icon--sm"></i></span>
+                  <span>Susun selang-seling</span>
+                </label>
+              </div>
+            </div>
           </div>
 
           <div class="sbt-sheet sbt-sheet--compact mox-card">
@@ -2131,6 +4535,7 @@
               <button type="button" class="sbt-seg-btn" data-v="1000">Kecil</button>
               <button type="button" class="sbt-seg-btn" data-v="2000">Sedang</button>
               <button type="button" class="sbt-seg-btn" data-v="4000">Besar</button>
+              <button type="button" class="sbt-seg-btn" data-v="8000">Ultra HD</button>
             </div>
             <p class="mox-note" id="outInfo"></p>
 
@@ -2159,6 +4564,66 @@
             <p class="mox-note">Hasil unduhan identik dengan pratinjau tanpa garis bantu.</p>
           </div>
 
+          <div class="sbt-sheet sbt-sheet--compact mox-card">
+            <h2 class="mox-card-title">Pola Cetak 2D (Percetakan)</h2>
+            <div class="sbt-segmented sbt-segmented--recessed mox-seg-row" data-chips="printOut.mode">
+              <button type="button" class="sbt-seg-btn" data-v="artwork">Polos</button>
+              <button type="button" class="sbt-seg-btn" data-v="blueprint">Blueprint</button>
+              <button type="button" class="sbt-seg-btn" data-v="blank">Kosong</button>
+            </div>
+            <p class="mox-note" data-if="printOut.mode=artwork">Artwork polos bersih siap cetak tanpa garis pola.</p>
+            <p class="mox-note" data-if="printOut.mode=blueprint">Desain lengkap dengan garis potong &amp; lipat.</p>
+            <p class="mox-note" data-if="printOut.mode=blank">Template kosong untuk diedit di Canva / Affinity / CorelDRAW.</p>
+
+            <div class="sbt-segmented sbt-segmented--recessed mox-seg-row" data-chips="printOut.dieline" data-if="printOut.mode!=artwork">
+              <button type="button" class="sbt-seg-btn" data-v="full">Garis + Ukuran</button>
+              <button type="button" class="sbt-seg-btn" data-v="lines">Garis Pola Saja</button>
+            </div>
+
+            <div class="mox-bp-size-row">
+              <span>Ukuran (cm):</span>
+              <input type="number" class="mox-bp-num" id="bpW2" min="1" max="2000" step="0.5" aria-label="Lebar cetak cm">
+              <span>×</span>
+              <input type="number" class="mox-bp-num" id="bpH2" min="1" max="2000" step="0.5" aria-label="Tinggi cetak cm">
+              <button type="button" class="mox-bp-btn is-active" id="bpLock2" data-act="bp-lock-dims" title="Kunci rasio">Kunci</button>
+              <button type="button" class="mox-bp-btn" data-act="bp-reset-dims" title="Reset ke ukuran asli">Reset</button>
+            </div>
+            <div class="mox-cp-brand-head"><span>Resolusi Cetak (HD Percetakan)</span></div>
+            <div class="sbt-segmented sbt-segmented--recessed mox-seg-row" data-chips="printOut.dpi" data-type="num">
+              <button type="button" class="sbt-seg-btn" data-v="72">72 DPI</button>
+              <button type="button" class="sbt-seg-btn" data-v="100">100 DPI</button>
+              <button type="button" class="sbt-seg-btn" data-v="150">150 DPI</button>
+              <button type="button" class="sbt-seg-btn" data-v="300">300 DPI</button>
+            </div>
+            <p class="mox-note" id="printOutInfo"></p>
+            <div class="sbt-segmented sbt-segmented--recessed mox-seg-row" data-chips="printOut.format">
+              <button type="button" class="sbt-seg-btn" data-v="png">PNG</button>
+              <button type="button" class="sbt-seg-btn" data-v="svg">SVG</button>
+              <button type="button" class="sbt-seg-btn" data-v="pdf">PDF</button>
+              <button type="button" class="sbt-seg-btn" data-v="pdf-multi" title="1 PDF berisi Ringkasan 3D &amp; Warna + Blueprint + Artwork 1:1">PDF Lengkap</button>
+            </div>
+            <div class="mox-cp-brand-head">
+              <span>Brand Konteks PDF</span>
+              <select id="printBrandContext" class="mox-brand-select" data-k="printOut.brandContext" aria-label="Brand konteks proyek untuk penamaan warna PDF"></select>
+            </div>
+            <label class="sbt-check mox-check-row" title="Hilangkan logo Subfiksi, hak cipta, dan teks studio pada PDF &amp; rincian cetak">
+              <input type="checkbox" data-k="printOut.whiteLabel">
+              <span class="sbt-check-box sbt-check-box--compact"><i data-sbt-icon="check" class="sbt-icon sbt-icon--sm"></i></span>
+              <span>Tanpa branding Subfiksi (Polos)</span>
+            </label>
+            <div class="mox-stack">
+              <button type="button" class="sbt-btn-obsidian sbt-btn--block" data-act="download-blueprint">
+                <i data-sbt-icon="floppy-disk" class="sbt-icon sbt-icon--sm sbt-icon-glow-suboren"></i>
+                <span data-sbt-btn-text>Unduh Pola Cetak 2D</span>
+              </button>
+              <button type="button" class="sbt-btn-fiksiblu sbt-btn--block" data-act="download-print-zip">
+                <i data-sbt-icon="floppy-disk" class="sbt-icon sbt-icon--sm sbt-icon-glow-white"></i>
+                <span data-sbt-btn-text>Unduh Paket Percetakan (.ZIP)</span>
+              </button>
+            </div>
+            <p class="mox-note">Paket ZIP berisi Artwork HD, Blueprint, Vektor SVG, Pratinjau 3D, PDF Lengkap, file Logo asli, dan rincian warna HEX/CMYK.</p>
+          </div>
+
           <button type="button" class="sbt-btn-quiet sbt-btn--block" data-act="reset-all">
             <i data-sbt-icon="clock-counter-clockwise" class="sbt-icon sbt-icon--sm"></i>
             <span>Mulai dari Awal</span>
@@ -2166,9 +4631,21 @@
         </section>
       </aside>
 
+      <div class="mox-mobile-bar">
+        <button type="button" class="mox-mobile-sheet-btn" id="mobileSheetBtn" data-act="toggle-drawer" aria-pressed="true">
+          <i data-sbt-icon="sliders-horizontal" class="sbt-icon sbt-icon--sm"></i>
+          <span id="mobileSheetLabel">Sembunyikan Panel</span>
+        </button>
+      </div>
+
       <section class="sbt-sheet mox-stage-card">
         <div class="sbt-canvas-head mox-stage-head">
-          <div class="sbt-segmented sbt-segmented--recessed mox-views" role="group" aria-label="Sudut pandang" data-sbt-segmented>
+          <div class="sbt-segmented sbt-segmented--recessed mox-viewmode" id="viewModeSwitch" role="group" aria-label="Mode tampilan kanvas">
+            <button type="button" class="sbt-seg-btn is-active" data-act="view-mode" data-mode="3d">3D</button>
+            <button type="button" class="sbt-seg-btn" data-act="view-mode" data-mode="split">Split 2D+3D</button>
+            <button type="button" class="sbt-seg-btn" data-act="view-mode" data-mode="2d">2D</button>
+          </div>
+          <div class="sbt-segmented sbt-segmented--recessed mox-views" id="views3d" role="group" aria-label="Sudut pandang" data-sbt-segmented>
             <button type="button" class="sbt-seg-btn is-active" data-act="view" data-az="0" data-el="12">Depan</button>
             <button type="button" class="sbt-seg-btn" data-act="view" data-az="90" data-el="12">Kanan</button>
             <button type="button" class="sbt-seg-btn" data-act="view" data-az="180" data-el="12">Belakang</button>
@@ -2176,7 +4653,7 @@
             <button type="button" class="sbt-seg-btn" data-act="view" data-az="-32" data-el="24">Serong</button>
             <button type="button" class="sbt-seg-btn" data-act="view" data-az="0" data-el="89">Atas</button>
           </div>
-          <div class="mox-zoom" role="group" aria-label="Perbesar">
+          <div class="mox-zoom" id="zoom3d" role="group" aria-label="Perbesar">
             <button type="button" class="sbt-icon-key" data-act="zoom-out" title="Perkecil" aria-label="Perkecil">
               <i data-sbt-icon="minus" class="sbt-icon sbt-icon--sm"></i>
             </button>
@@ -2186,17 +4663,132 @@
           </div>
         </div>
 
-        <main class="mox-stage" id="stage">
-          <div class="mox-frame" id="frame">
-            <canvas id="view" role="img" aria-label="Pratinjau 3D produk. Seret atau klik tengah untuk memutar, gulir untuk memperbesar, klik kanan untuk menu."></canvas>
-          </div>
-          <p class="mox-tip">Seret desain untuk memindah &middot; seret ruang kosong / klik tengah untuk memutar &middot; klik kanan untuk menu &middot; gulir untuk zoom</p>
-          <div class="mox-drop" id="drop" hidden>Lepaskan gambar di sini</div>
-          <p class="mox-startup" id="startup">Menyiapkan produk MOXUP&hellip;</p>
-        </main>
+        <div class="mox-workspace" id="workspace" data-view-mode="3d">
+          <section class="mox-bp-pane" id="blueprintPane" aria-label="Editor Blueprint 2D">
+            <canvas id="bpCanvas"></canvas>
+            <div class="mox-bp-hud">
+              <div class="mox-bp-hud-group" aria-label="Alat gambar 2D">
+                <button type="button" class="mox-bp-btn is-active" data-act="bp-tool" data-v="" title="Pilih, seret objek, atau seret kotak di ruang kosong untuk pilih banyak">Pilih</button>
+                <button type="button" class="mox-bp-btn" data-act="bp-tool" data-v="pan" title="Geser tampilan kanvas 2D (atau tahan Spasi / klik tengah)">Geser</button>
+                <button type="button" class="mox-bp-btn" data-act="bp-tool" data-v="rect" title="Seret di kanvas 2D untuk membuat kotak">Kotak</button>
+                <button type="button" class="mox-bp-btn" data-act="bp-tool" data-v="ellipse" title="Seret di kanvas 2D untuk membuat bulat">Bulat</button>
+                <button type="button" class="mox-bp-btn" data-act="bp-tool" data-v="triangle" title="Seret di kanvas 2D untuk membuat segitiga">Segitiga</button>
+                <button type="button" class="mox-bp-btn" data-act="bp-tool" data-v="line" title="Seret di kanvas 2D untuk membuat garis">Garis</button>
+              </div>
+              <div class="mox-bp-hud-group">
+                <button type="button" class="mox-bp-btn is-active" data-act="bp-dieline-mode" data-v="full">Garis + Ukuran</button>
+                <button type="button" class="mox-bp-btn" data-act="bp-dieline-mode" data-v="lines">Garis Saja</button>
+                <button type="button" class="mox-bp-btn" data-act="bp-dieline-mode" data-v="none">Polos</button>
+                <button type="button" class="mox-bp-btn" id="bpDimsBtn" data-act="bp-toggle-size" title="Klik untuk atur ukuran cm (angka)"><span id="bpDims"></span> ✎</button>
+              </div>
+              <div class="mox-bp-hud-group">
+                <button type="button" class="mox-bp-btn" data-act="bp-zoom-out" title="Perkecil 2D">−</button>
+                <span class="mox-bp-pct" id="bpZoomPct">100%</span>
+                <button type="button" class="mox-bp-btn" data-act="bp-zoom-in" title="Perbesar 2D">+</button>
+                <button type="button" class="mox-bp-btn" data-act="bp-fit" title="Pas ke layar">Fit</button>
+              </div>
+            </div>
+            <div class="mox-bp-size-pop" id="bpSizePop" hidden>
+              <span>L</span>
+              <input type="number" class="mox-bp-num" id="bpW" min="1" max="2000" step="0.5" aria-label="Lebar cetak cm">
+              <span>×</span>
+              <span>T</span>
+              <input type="number" class="mox-bp-num" id="bpH" min="1" max="2000" step="0.5" aria-label="Tinggi cetak cm">
+              <span>cm</span>
+              <button type="button" class="mox-bp-btn is-active" id="bpLock" data-act="bp-lock-dims" title="Kunci proporsi">Kunci</button>
+              <button type="button" class="mox-bp-btn" data-act="bp-reset-dims" title="Kembalikan ke ukuran standar produk">Reset</button>
+            </div>
+            <p class="mox-bp-tip">Seret ruang kosong untuk pilih banyak (kotak seleksi) &middot; klik tengah / <kbd>Spasi</kbd> / Geser untuk pindah kanvas &middot; gulir untuk zoom</p>
+          </section>
+
+          <main class="mox-stage" id="stage">
+            <div class="mox-frame" id="frame">
+              <canvas id="view" role="img" aria-label="Pratinjau 3D produk. Seret atau klik tengah untuk memutar, gulir untuk memperbesar, klik kanan untuk menu."></canvas>
+            </div>
+            <p class="mox-tip">Seret desain untuk memindah &middot; seret ruang kosong / klik tengah untuk memutar &middot; klik kanan untuk menu &middot; gulir untuk zoom</p>
+            <div class="mox-drop" id="drop" hidden>Lepaskan gambar di sini</div>
+            <p class="mox-startup" id="startup">Menyiapkan produk MOXUP&hellip;</p>
+          </main>
+        </div>
       </section>
     </div>
   </div>
+
+  <dialog id="productCatalogDialog" class="sbt-modal-sheet mox-dialog mox-catalog-dialog" closedby="any" aria-labelledby="catalogTitle">
+    <div class="sbt-modal-head">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="sbt-led is-suboren"></span>
+        <div>
+          <h2 id="catalogTitle" class="sbt-heading" style="font-size:17px;">Katalog Produk 3D</h2>
+          <p class="mox-note" id="catalogMeta" style="margin:2px 0 0;">Pilih objek mockup atau unggah file .glb sendiri.</p>
+        </div>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="sbt-icon-key is-obsidian" aria-label="Tutup">
+          <i data-sbt-icon="x" class="sbt-icon sbt-icon--sm sbt-icon-glow-white"></i>
+        </button>
+      </form>
+    </div>
+
+    <div class="mox-catalog-bar">
+      <input type="search" id="catalogSearch" class="sbt-input" placeholder="Cari produk (mug, tenda, box, baju...)" aria-label="Cari produk">
+    </div>
+
+    <div class="sbt-segmented sbt-segmented--recessed mox-seg-row" id="productCats" role="group" aria-label="Kategori produk">
+      <button type="button" class="sbt-seg-btn is-active" data-act="cat" data-cat="all">Semua</button>
+      <button type="button" class="sbt-seg-btn" data-act="cat" data-cat="drink">Gelas</button>
+      <button type="button" class="sbt-seg-btn" data-act="cat" data-cat="box">Kemasan</button>
+      <button type="button" class="sbt-seg-btn" data-act="cat" data-cat="booth">Booth</button>
+      <button type="button" class="sbt-seg-btn" data-act="cat" data-cat="k3">K3 &amp; Rambu</button>
+      <button type="button" class="sbt-seg-btn" data-act="cat" data-cat="apparel">Baju</button>
+      <button type="button" class="sbt-seg-btn" data-act="cat" data-cat="custom">Milik Saya</button>
+    </div>
+
+    <div class="mox-catalog-scroll">
+      <div class="mox-products" id="products"></div>
+      <div class="sbt-sheet sbt-sheet--compact mox-card" id="customGlbCard" hidden>
+        <h3 class="mox-card-title">Model 3D Sendiri (.glb)</h3>
+        <label class="mox-line-row"><span>Cara tempel desain</span>
+          <select id="glbMode" class="sbt-native-select" aria-label="Cara tempel desain pada model sendiri">
+            <option value="cyl">Melingkar badan (mug, botol)</option>
+            <option value="top">Permukaan atas (piring)</option>
+            <option value="uv">Peta UV model (baju, kemasan)</option>
+          </select>
+        </label>
+        <label class="mox-line-row"><span>Tinggi asli (cm)</span>
+          <input type="number" id="glbCm" min="1" max="500" step="0.5" value="10" style="width:80px" aria-label="Tinggi asli produk dalam cm">
+        </label>
+        <button type="button" class="sbt-btn-obsidian sbt-btn--sm sbt-btn--block" data-act="pick-glb">Unggah File GLB</button>
+        <label class="mox-line-row"><span>Nama grup</span>
+          <input type="text" id="glbGroup" class="sbt-input" maxlength="20" placeholder="Milik Saya" style="width:150px" aria-label="Nama grup model sendiri">
+        </label>
+        <ul class="mox-layers" id="glbList"></ul>
+        <p class="mox-note">File dibuka langsung di browser ini dan tidak dikirim ke server mana pun. Model hilang saat halaman dimuat ulang.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="brandMgrDialog" class="sbt-modal-sheet mox-dialog mox-brand-dlg" closedby="any" aria-labelledby="brandMgrTitle">
+    <div class="sbt-modal-head">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="sbt-led is-fiksiblu"></span>
+        <div>
+          <h2 id="brandMgrTitle" class="sbt-heading" style="font-size:17px;">Kelola Palet Brand</h2>
+          <p class="mox-note" id="brandMgrMeta" style="margin:2px 0 0;">Atur brand tampil di dropdown &amp; pin akses cepat (maks. 3).</p>
+        </div>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="sbt-icon-key is-obsidian" aria-label="Tutup">
+          <i data-sbt-icon="x" class="sbt-icon sbt-icon--sm sbt-icon-glow-white"></i>
+        </button>
+      </form>
+    </div>
+    <div class="mox-bmgr-tools">
+      <input type="search" id="brandMgrSearch" class="sbt-input" placeholder="Cari brand..." aria-label="Cari brand">
+      <button type="button" class="mox-proj-mini" id="btnBrandShowAll" hidden>Tampilkan Semua</button>
+    </div>
+    <div class="mox-bmgr-list" id="brandMgrList"></div>
+  </dialog>
 
   <dialog id="help" class="sbt-modal-sheet mox-dialog" closedby="any" aria-labelledby="helpTitle">
     <div class="sbt-modal-head">
@@ -2217,8 +4809,14 @@
       <li class="mox-help-step"><span class="mox-help-num">4</span><div><strong>Unduh</strong> &mdash; simpan hasil render bersih tanpa garis bantu dalam format PNG transparan, JPG, atau WebP.</div></li>
     </ol>
     <div class="mox-shortcuts">
+      <span><kbd>Ctrl</kbd>+<kbd>S</kbd> Simpan proyek</span>
+      <span><kbd>Shift</kbd>+Klik / <kbd>Ctrl</kbd>+<kbd>A</kbd> Pilih banyak</span>
+      <span><kbd>Ctrl</kbd>+<kbd>G</kbd> / <kbd>U</kbd> Gabung / pisah grup</span>
+      <span><kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>V</kbd> Salin &amp; tempel elemen</span>
+      <span><kbd>Ctrl</kbd>+<kbd>D</kbd> Gandakan</span>
       <span><kbd>Ctrl</kbd>+<kbd>Z</kbd> Urungkan</span>
-      <span><kbd>Ctrl</kbd>+<kbd>V</kbd> Tempel gambar</span>
+      <span><kbd>Ctrl</kbd>+<kbd>[</kbd> / <kbd>]</kbd> Mundur / Majukan layer</span>
+      <span><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>[</kbd> / <kbd>]</kbd> Paling belakang / depan</span>
       <span><kbd>Delete</kbd> Hapus elemen</span>
       <span><kbd>Panah</kbd> Geser halus</span>
     </div>
@@ -2241,35 +4839,119 @@
         </button>
       </form>
     </div>
-    <p class="mox-cred-lead">MOXUP adalah studio mockup 3D interaktif yang dibangun melalui pengembangan kolaboratif tim internal.</p>
+
+    <div class="mox-cred-hero">
+      <div class="mox-cred-hero-top">
+        <img src="logos/Logo_MOXUP.png" alt="MOXUP" class="mox-cred-logo" width="4749" height="1199">
+        <span class="mox-cred-badge">Studio Mockup 3D &amp; Pola Cetak</span>
+      </div>
+      <p class="mox-cred-lead">MOXUP adalah aplikasi pratinjau desain 3D &amp; pola produksi siap cetak yang dikembangkan secara kolaboratif oleh tim internal untuk kebutuhan kreatif dan operasional percetakan.</p>
+    </div>
+
     <div class="mox-team-grid">
-      <div class="mox-team-col">
-        <div class="mox-dev-card">
+      <article class="mox-studio-card">
+        <div class="mox-dev-body">
           <span class="mox-dev-role">Principal Engineer</span>
           <div class="mox-dev-name">Akmal Zakyzain Haqqi</div>
-          <p class="mox-dev-desc">Merakit fondasi sistem dan prototipe awal MOXUP.</p>
+          <p class="mox-dev-desc">Merakit fondasi sistem, arsitektur inti, dan prototipe awal MOXUP.</p>
         </div>
-        <div class="mox-brand-tile">
+        <div class="mox-studio-foot">
           <div class="mox-brand-slot"><img src="logos/LOGO_NEXT.png" alt="NEXT" class="mox-brand-logo--next"></div>
           <span class="mox-brand-copy">&copy; 2026 NEXT</span>
         </div>
-      </div>
-      <div class="mox-team-col">
-        <div class="mox-dev-card">
+      </article>
+
+      <article class="mox-studio-card">
+        <div class="mox-dev-body">
           <span class="mox-dev-role">Artisan Technologist</span>
           <div class="mox-dev-name">Fernanda Fadhila</div>
-          <p class="mox-dev-desc">Menyempurnakan fitur desain, visual 3D, dan alur aplikasi.</p>
+          <p class="mox-dev-desc">Menyempurnakan fitur editor 2D/3D, pola produksi, dan pengalaman pengguna.</p>
         </div>
-        <div class="mox-brand-tile">
+        <div class="mox-studio-foot">
           <div class="mox-brand-slot"><img src="logos/Logo_SUB4GE_Panjang_png.png" alt="SUB4GE" class="mox-brand-logo--sub4ge"></div>
           <span class="mox-brand-copy">&copy; 2026 SUB4GE</span>
         </div>
-      </div>
+      </article>
     </div>
-    <div class="sbt-modal-foot" style="justify-content:flex-end;">
+
+    <div class="mox-cred-meta">
+      <span>Ditenagai Three.js &amp; Subtils UI &middot; Seluruh desain &amp; ekspor diproses lokal di browser.</span>
+    </div>
+
+    <div class="sbt-modal-foot">
+      <span class="mox-brand-copy">&copy; 2026 Subfiksi Studio</span>
       <form method="dialog">
         <button type="submit" class="sbt-btn-obsidian sbt-btn--sm" autofocus>Tutup</button>
       </form>
+    </div>
+  </dialog>
+
+  <dialog id="projectsDialog" class="sbt-modal-sheet mox-dialog mox-projects-dialog" closedby="any" aria-labelledby="projectsTitle">
+    <div class="sbt-modal-head mox-proj-head">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="sbt-led is-suboren"></span>
+        <h2 id="projectsTitle" class="sbt-heading" style="font-size:18px;">Proyek &amp; Draf Tersimpan</h2>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="sbt-icon-key is-obsidian" aria-label="Tutup">
+          <i data-sbt-icon="x" class="sbt-icon sbt-icon--sm sbt-icon-glow-white"></i>
+        </button>
+      </form>
+    </div>
+
+    <div class="mox-proj-savebox">
+      <div class="mox-proj-form">
+        <input type="text" id="projNameInput" class="sbt-input" maxlength="60" placeholder="Beri nama proyek (mis. Umbul-umbul Alfath Paser)" aria-label="Nama proyek">
+        <div class="mox-proj-form-btns">
+          <button type="button" class="sbt-btn-obsidian sbt-btn--sm" id="btnProjSaveCurrent" data-act="proj-save-current">
+            <i data-sbt-icon="floppy-disk" class="sbt-icon sbt-icon--sm sbt-icon-glow-suboren"></i>
+            <span id="btnProjSaveLabel">Simpan Proyek</span>
+          </button>
+          <button type="button" class="sbt-btn-ceramic sbt-btn--sm" id="btnProjSaveAs" data-act="proj-save-as" hidden>Simpan Baru</button>
+        </div>
+      </div>
+      <div class="mox-proj-statusrow">
+        <span class="mox-note" id="projAutoStatus">Draf desain otomatis tersimpan di browser ini.</span>
+        <div class="mox-proj-tools">
+          <button type="button" class="mox-proj-mini" data-act="proj-new-clean" title="Bersihkan kanvas untuk desain baru pada produk aktif">Kanvas Bersih</button>
+          <button type="button" class="mox-proj-mini" data-act="proj-export-file" title="Unduh backup file proyek (.moxup)">Ekspor .moxup</button>
+          <button type="button" class="mox-proj-mini" data-act="proj-import-file" title="Buka file proyek (.moxup) dari komputer">Impor .moxup</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sbt-segmented sbt-segmented--recessed mox-proj-tabs" role="tablist" aria-label="Daftar simpanan">
+      <button type="button" class="sbt-seg-btn is-active" data-act="proj-tab" data-tab="saved" role="tab" aria-selected="true">Proyek Tersimpan (<span id="projSavedCount">0</span>)</button>
+      <button type="button" class="sbt-seg-btn" data-act="proj-tab" data-tab="drafts" role="tab" aria-selected="false">Draf Per-Produk (<span id="projDraftCount">0</span>)</button>
+    </div>
+
+    <div class="mox-proj-scroll">
+      <div class="mox-proj-grid" id="projList"></div>
+      <div class="mox-proj-empty" id="projEmpty" hidden></div>
+    </div>
+
+    <div class="mox-proj-order" id="projOrderBar" hidden>
+      <div class="mox-proj-order-head">
+        <span>Urutan Halaman PDF (<strong id="projOrderCount">0</strong>)</span>
+        <span class="mox-proj-order-hint">Seret kartu atau klik ◀ / ▶ untuk urutkan</span>
+      </div>
+      <div class="mox-proj-order-list" id="projOrderList"></div>
+    </div>
+
+    <div class="mox-proj-pdfbar">
+      <input type="text" id="projPdfTitle" class="sbt-input" maxlength="54" placeholder="Judul dokumen pratinjau (opsional)" aria-label="Judul dokumen pratinjau">
+      <div class="mox-proj-pdf-btns">
+        <label class="sbt-check mox-proj-plain" title="Hilangkan logo Subfiksi, hak cipta, dan teks studio pada PDF untuk keperluan non-Subfiksi">
+          <input type="checkbox" id="projPdfPlain" data-k="printOut.whiteLabel">
+          <span class="sbt-check-box sbt-check-box--compact"><i data-sbt-icon="check" class="sbt-icon sbt-icon--sm"></i></span>
+          <span>Tanpa branding Subfiksi</span>
+        </label>
+        <button type="button" class="mox-proj-mini" id="btnProjPickAll" data-act="proj-select-all">Pilih Semua</button>
+        <button type="button" class="sbt-btn-obsidian sbt-btn--sm" id="btnProjPdfExport" data-act="proj-export-pdf" disabled>
+          <i data-sbt-icon="file-pdf" class="sbt-icon sbt-icon--sm sbt-icon-glow-suboren"></i>
+          <span id="btnProjPdfLabel">Unduh Preview PDF (0)</span>
+        </button>
+      </div>
     </div>
   </dialog>
 
@@ -2302,16 +4984,47 @@
         <i data-sbt-icon="arrows-clockwise" class="sbt-icon sbt-icon--sm"></i>
       </button>
     </div>
+    <div class="mox-cp-brands" id="cpBrands">
+      <div class="mox-cp-brand-head">
+        <span>Palet Brand</span>
+        <div class="mox-brand-ctrl">
+          <select id="cpBrandSelect" class="mox-brand-select" aria-label="Pilih palet brand"></select>
+          <button type="button" class="mox-brand-icon-btn" id="cpBrandPinBtn" title="Sematkan ke akses cepat (maks. 3)">★</button>
+          <button type="button" class="mox-brand-icon-btn" id="cpBrandDelBtn" title="Hapus brand kustom" hidden>×</button>
+        </div>
+      </div>
+      <div class="mox-brand-actions" style="justify-content:flex-end">
+        <button type="button" class="mox-brand-mini-btn" id="cpSaveBrandColor" title="Simpan warna aktif ke palet brand">+ Warna</button>
+        <button type="button" class="mox-brand-mini-btn" id="cpNewBrand" title="Tambah perusahaan / brand baru">+ Brand</button>
+      </div>
+      <div class="mox-brand-form" id="cpBrandForm" hidden>
+        <input type="text" id="cpBrandInput" maxlength="24" placeholder="Nama brand / warna...">
+        <button type="button" class="mox-brand-mini-btn" id="cpBrandSaveBtn">Simpan</button>
+        <button type="button" class="mox-brand-mini-btn" id="cpBrandCancelBtn">Batal</button>
+      </div>
+      <div class="mox-brand-pins" id="cpBrandPins"></div>
+      <div class="mox-brand-swatches" id="cpBrandSwatches"></div>
+      <div class="mox-brand-caption" id="cpBrandCap"></div>
+    </div>
   </div>
 
   <div id="ctxMenu" popover="auto" class="mox-ctx" aria-label="Menu cepat">
     <div data-ctx="layer">
       <button type="button" class="sbt-btn-quiet sbt-btn--block" data-act="tab" data-tab="desain"><i data-sbt-icon="gear" class="sbt-icon sbt-icon--sm"></i><span>Pengaturan</span></button>
+      <button type="button" class="sbt-btn-quiet sbt-btn--block" data-act="layer-up"><i data-sbt-icon="caret-up" class="sbt-icon sbt-icon--sm"></i><span class="mox-ctx-row"><span>Majukan</span><span class="mox-ctx-kbd">Ctrl+]</span></span></button>
+      <button type="button" class="sbt-btn-quiet sbt-btn--block" data-act="layer-down"><i data-sbt-icon="caret-down" class="sbt-icon sbt-icon--sm"></i><span class="mox-ctx-row"><span>Mundurkan</span><span class="mox-ctx-kbd">Ctrl+[</span></span></button>
+      <button type="button" class="sbt-btn-quiet sbt-btn--block" data-act="layer-top"><span class="mox-ctx-row"><span>Paling depan</span><span class="mox-ctx-kbd">Ctrl+Shift+]</span></span></button>
+      <button type="button" class="sbt-btn-quiet sbt-btn--block" data-act="layer-bottom"><span class="mox-ctx-row"><span>Paling belakang</span><span class="mox-ctx-kbd">Ctrl+Shift+[</span></span></button>
       <button type="button" class="sbt-btn-quiet sbt-btn--block" data-act="layer-lock"></button>
-      <button type="button" class="sbt-btn-quiet sbt-btn--block" data-act="layer-dup"><i data-sbt-icon="copy" class="sbt-icon sbt-icon--sm"></i><span>Gandakan</span></button>
+      <button type="button" class="sbt-btn-quiet sbt-btn--block" id="ctxGroupMake" data-act="group-make" hidden><span class="mox-ctx-row"><span>Gabung Grup</span><span class="mox-ctx-kbd">Ctrl+G</span></span></button>
+      <button type="button" class="sbt-btn-quiet sbt-btn--block" id="ctxGroupUngroup" data-act="group-ungroup" hidden><span class="mox-ctx-row"><span>Pisah Grup</span><span class="mox-ctx-kbd">Ctrl+U</span></span></button>
+      <button type="button" class="sbt-btn-quiet sbt-btn--block" id="ctxSaveOrnament" data-act="save-group-ornament" hidden><span>Simpan ke Ornamen Saya</span></button>
+      <button type="button" class="sbt-btn-quiet sbt-btn--block" data-act="copy-selected"><i data-sbt-icon="copy" class="sbt-icon sbt-icon--sm"></i><span class="mox-ctx-row"><span>Salin</span><span class="mox-ctx-kbd">Ctrl+C</span></span></button>
+      <button type="button" class="sbt-btn-quiet sbt-btn--block" data-act="layer-dup"><i data-sbt-icon="copy" class="sbt-icon sbt-icon--sm"></i><span class="mox-ctx-row"><span>Gandakan</span><span class="mox-ctx-kbd">Ctrl+D</span></span></button>
       <button type="button" class="sbt-btn-quiet sbt-btn--block" data-act="layer-del"><i data-sbt-icon="trash" class="sbt-icon sbt-icon--sm"></i><span>Hapus</span></button>
     </div>
     <div data-ctx="empty">
+      <button type="button" class="sbt-btn-quiet sbt-btn--block" id="ctxPasteBtn" data-act="ctx-paste" hidden><i data-sbt-icon="copy" class="sbt-icon sbt-icon--sm"></i><span class="mox-ctx-row"><span>Tempel</span><span class="mox-ctx-kbd">Ctrl+V</span></span></button>
       <button type="button" class="sbt-btn-quiet sbt-btn--block" data-act="ctx-image"><i data-sbt-icon="image" class="sbt-icon sbt-icon--sm"></i><span>Tambah logo/gambar</span></button>
       <button type="button" class="sbt-btn-quiet sbt-btn--block" data-act="ctx-text"><i data-sbt-icon="text-h-two" class="sbt-icon sbt-icon--sm"></i><span>Tambah teks</span></button>
     </div>
@@ -2320,6 +5033,7 @@
   <input type="file" id="file" accept="image/*" multiple hidden>
   <input type="file" id="photo" accept="image/*" hidden>
   <input type="file" id="glb" accept=".glb,model/gltf-binary" hidden>
+  <input type="file" id="projectFile" accept=".moxup,.json,application/json" hidden>
 
   <script>
     addEventListener('error', function () {

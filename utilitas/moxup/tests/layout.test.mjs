@@ -1,6 +1,6 @@
 // Jalankan: node MOCKUP_3D/tests/layout.test.mjs
 import assert from 'node:assert/strict';
-import { boxOf, wrapDx, grab, fitSize, remapAll, dragMove, dragScale, dragRotate, knobOffset, arrangePattern } from '../layout.js';
+import { boxOf, wrapDx, grab, fitSize, remapAll, dragMove, dragScale, dragSide, dragRotate, alignLayer, knobOffset, arrangePattern } from '../layout.js';
 
 const near = (a, b, msg, eps = 1e-6) => assert.ok(Math.abs(a - b) < eps, `${msg}: ${a} vs ${b}`);
 
@@ -112,5 +112,47 @@ for (let i = 0; i < sc1.length; i++) {
     assert.ok(dx > (sc1[i].w + sc1[j].w) * 0.4 || dy > (sc1[i].h + sc1[j].h) * 0.4, 'scatter avoids heavy overlap');
   }
 }
+
+// free width/height side handles for shapes
+const shp = { type: 'shape', shape: 'rect', x: 0.5, y: 0.5, size: 0.25, aspect: 1, rot: 0 };
+assert.equal(grab(shp, plate, 1250, 1000, true), 'side-r', 'right side handle grabbed');
+assert.equal(grab(shp, plate, 750, 1000, true), 'side-l', 'left side handle grabbed');
+assert.equal(grab(shp, plate, 1000, 750, true), 'side-t', 'top side handle grabbed');
+assert.equal(grab(shp, plate, 1000, 1250, true), 'side-b', 'bottom side handle grabbed');
+
+const widened = dragSide({ L: shp, X: 1250, Y: 1000 }, plate, 1450, 1000, 'side-r');
+near(widened.size, 0.25, 'widening right preserves height');
+near(widened.aspect, 1.4, 'widening right increases aspect (700/500)');
+near(widened.x, 0.55, 'widening right keeps left edge anchored at x=750');
+
+const taller = dragSide({ L: shp, X: 1000, Y: 750 }, plate, 1000, 550, 'side-t');
+near(taller.size, 0.35, 'pulling top handle up increases height to 700');
+near(taller.aspect, 500 / 700, 'pulling top preserves width');
+near(taller.y, 0.55, 'pulling top keeps bottom edge anchored');
+
+// alignment & peer smart snap
+near(alignLayer(shp, plate, 'left').x, 0.125, 'align left places 500px shape flush at left edge');
+near(alignLayer(shp, plate, 'right').x, 0.875, 'align right places 500px shape flush at right edge');
+near(alignLayer(shp, plate, 'top').y, 0.875, 'align top places 500px shape flush at top edge');
+near(alignLayer(shp, plate, 'bottom').y, 0.125, 'align bottom places 500px shape flush at bottom edge');
+
+const peer = { id: 'p1', visible: true, x: 0.25, y: 0.75, size: 0.2, aspect: 1, rot: 0 };
+const mover = { id: 'm1', visible: true, x: 0.2, y: 0.2, size: 0.2, aspect: 1, rot: 0 };
+const snapped = dragMove({ L: mover, X: 400, Y: 1600 }, plate, 494, 1600, [peer, mover]);
+assert.equal(snapped.snapX, true, 'snaps horizontally to peer center x=0.25');
+near(snapped.x, 0.25, 'snapped x matches peer center');
+near(snapped.snapLineX, 0.25, 'snap guide line positioned at peer x');
+
+// objects can cross past outer canvas edges without clamping at 0..1
+const bleedTop = dragMove({ L: { ...shp, x: 0.5, y: 0.9 }, X: 1000, Y: 200 }, plate, 1000, -200);
+assert.ok(bleedTop.y > 1.05, `center allowed past top edge: ${bleedTop.y}`);
+const bleedLeft = dragMove({ L: { ...shp, x: 0.1, y: 0.5 }, X: 200, Y: 1000 }, plate, -200, 1000);
+assert.ok(bleedLeft.x < 0, `center allowed past left edge: ${bleedLeft.x}`);
+const mugTopBleed = dragMove({ L: { ...shp, x: 0.5, y: 0.9 }, X: 2000, Y: 160 }, mug, 2000, -160);
+assert.ok(mugTopBleed.y > 1.05, `wrapping mug allows top bleed past y=1: ${mugTopBleed.y}`);
+
+// touch hit tolerance reaches farther than mouse precision (plate handleSize=38 -> 2x=76, 3.2x=121.6)
+assert.equal(grab(shp, plate, 1250 + 95, 1000, true, false), null, 'mouse outside 2x reach misses side handle');
+assert.equal(grab(shp, plate, 1250 + 95, 1000, true, true), 'side-r', 'touch within 3.2x reach grabs side handle');
 
 console.log('layout: OK');
