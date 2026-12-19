@@ -138,4 +138,18 @@ assert.ok(decoded.scenePhotoBlob);
 assert.throws(() => decodeProjectFile('{"format":"other"}'), /tidak valid/i);
 assert.throws(() => decodeProjectFile('not json'), SyntaxError);
 
+// 6. Paket mockup (.moxpack) repository
+const packRec = await repo.savePack({
+  id: 'subfiksi-pack-test',
+  manifest: { id: 'subfiksi-pack-test', name: 'Uji' },
+  files: { 'models/a.glb': new Blob([new Uint8Array([1, 2, 3])]) },
+  sizeBytes: 3,
+});
+assert.equal(packRec.id, 'subfiksi-pack-test');
+assert.ok(packRec.updatedAt);
+assert.equal((await repo.listPacks()).length, 1);
+assert.equal((await repo.getPack('subfiksi-pack-test')).manifest.name, 'Uji');
+await repo.deletePack('subfiksi-pack-test');
+assert.equal((await repo.listPacks()).length, 0);
+
 console.log('projectStore: OK');

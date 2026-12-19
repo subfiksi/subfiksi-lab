@@ -1,0 +1,7 @@
+﻿LICENSE — SUBFIKSI CONTOH PAKET (MOXPACK SAMPLE)
+
+Paket ini hanya contoh untuk menguji fitur impor .moxpack di MOXUP.
+Bukan produk final dan tidak untuk dijual ulang.
+
+Model 3D di dalamnya: "Water Bottle" oleh Microsoft, CC0,
+via Khronos glTF Sample Assets.

@@ -1066,7 +1066,54 @@
   }
 
   .mox-chips-grid--odd > button:last-child:nth-child(odd) {
-    grid-column: span 2;
+  grid-column: span 2;
+  }
+
+  /* Grid bentuk 2D di panel Desain */
+  .mox-shape-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  margin: 8px 0 10px;
+  }
+  .mox-shape-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 58px;
+  padding: 7px 3px 6px;
+  border: none;
+  outline: none;
+  border-radius: var(--sbt-radius-inner);
+  background-color: var(--sbt-bg-slot);
+  color: var(--sbt-ink-secondary);
+  font-family: var(--sbt-font-body);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease, transform 0.12s ease;
+  }
+  .mox-shape-btn svg {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  display: block;
+  }
+  .mox-shape-btn:hover {
+  background-color: var(--sbt-bg-elevated);
+  color: var(--sbt-ink-primary);
+  box-shadow: var(--sbt-shadow-ceramic);
+  }
+  .mox-shape-btn:active {
+  transform: scale(0.95);
+  background-color: var(--sbt-bg-recessed);
+  box-shadow: var(--sbt-shadow-well);
+  }
+  .mox-shape-btn:focus-visible {
+  box-shadow: var(--sbt-focus-ring);
   }
 
   .mox-seg-row {
@@ -1588,13 +1635,14 @@
     background-position: 0 0, 3px 3px;
   }
 
-  .mox-catalog-dialog {
-    width: min(680px, 95vw);
-    max-height: min(86vh, 720px);
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
+.mox-catalog-dialog {
+  width: min(680px, 95vw);
+  height: min(86vh, 720px);
+  max-height: min(86vh, 720px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
 
   dialog.mox-catalog-dialog:not([open]) {
     display: none;
@@ -1608,8 +1656,158 @@
   }
 
   .mox-catalog-bar .sbt-input {
-    flex: 1 1 180px;
-    min-width: 0;
+  flex: 1 1 180px;
+  min-width: 0;
+  }
+  .mox-catalog-bar [hidden] {
+  display: none !important;
+  }
+  .mox-pack-open-btn {
+  white-space: nowrap;
+  flex: 0 0 auto;
+  }
+  .mox-pack-open-btn {
+  white-space: nowrap;
+  flex: 0 0 auto;
+  gap: 6px;
+  }
+  .mox-pack-count {
+  font-size: 10.5px;
+  font-weight: 600;
+  opacity: 0.78;
+  font-variant-numeric: tabular-nums;
+  }
+  .mox-pack-count::before {
+  content: "·";
+  margin-right: 3px;
+  }
+  .mox-pack-count[hidden] {
+  display: none !important;
+  }
+
+  /* Trek kategori: segmented control standar Subtils, satu baris, gulir tersembunyi bila sempit */
+  .mox-cat-track,
+  #productCats.mox-cat-track {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 2px;
+  width: 100%;
+  box-sizing: border-box;
+  overflow-x: auto;
+  scrollbar-width: none;
+  }
+  .mox-cat-track::-webkit-scrollbar {
+  display: none;
+  height: 0;
+  }
+  .mox-cat-track > .sbt-seg-btn {
+  flex: 0 0 auto;
+  height: 28px;
+  padding: 0 11px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  }
+  .mox-cat-track > .pack-cat-btn {
+  color: var(--sbt-fiksiblu);
+  max-width: 210px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  }
+  .mox-cat-track > .pack-cat-btn.is-active {
+  color: var(--sbt-ink-on-dark);
+  }
+
+  /* Paket Mockup (.moxpack) */
+  .mox-pack-dialog {
+  width: min(640px, 95vw);
+  max-height: min(86vh, 700px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  }
+  dialog.mox-pack-dialog:not([open]) {
+  display: none;
+  }
+  .mox-pack-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  }
+  .mox-pack-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+  padding: 2px;
+  }
+  .mox-pack-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 12px;
+  background-color: var(--sbt-bg-slot);
+  }
+  .mox-pack-cover {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #ffffff;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  color: var(--sbt-ink-muted);
+  font-size: 10px;
+  overflow: hidden;
+  }
+  .mox-pack-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  }
+  .mox-pack-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  }
+  .mox-pack-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--sbt-ink-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  }
+  .mox-pack-meta,
+  .mox-pack-lic {
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--sbt-ink-muted);
+  }
+  .mox-pack-lic {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  }
+  .mox-pack-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  }
+  .mox-pack-empty {
+  padding: 14px 8px;
+  text-align: center;
   }
 
   .mox-catalog-scroll {
@@ -4045,14 +4243,29 @@
                 <span>Teks</span>
               </button>
             </div>
-            <div class="mox-cp-brand-head"><span>Tambah Bentuk 2D</span></div>
-            <div class="mox-chips-grid mox-chips-grid--3">
-              <button type="button" data-act="add-shape" data-shape="rect">Kotak</button>
-              <button type="button" data-act="add-shape" data-shape="ellipse">Bulat</button>
-              <button type="button" data-act="add-shape" data-shape="triangle">Segitiga</button>
-              <button type="button" data-act="add-shape" data-shape="star">Bintang</button>
-              <button type="button" data-act="add-shape" data-shape="line">Garis</button>
-            </div>
+<div class="mox-cp-brand-head"><span>Tambah Bentuk 2D</span></div>
+  <div class="mox-shape-grid" role="group" aria-label="Tambah bentuk 2D">
+  <button type="button" class="mox-shape-btn" data-act="add-shape" data-shape="rect" title="Tambah kotak">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>
+  <span>Kotak</span>
+  </button>
+  <button type="button" class="mox-shape-btn" data-act="add-shape" data-shape="ellipse" title="Tambah bulat">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/></svg>
+  <span>Bulat</span>
+  </button>
+  <button type="button" class="mox-shape-btn" data-act="add-shape" data-shape="triangle" title="Tambah segitiga">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4.5 20.5 19h-17L12 4.5z"/></svg>
+  <span>Segitiga</span>
+  </button>
+  <button type="button" class="mox-shape-btn" data-act="add-shape" data-shape="star" title="Tambah bintang">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3.5 2.55 5.17 5.7.83-4.13 4.02.98 5.68L12 16.52 6.9 19.2l.98-5.68L3.75 9.5l5.7-.83L12 3.5z"/></svg>
+  <span>Bintang</span>
+  </button>
+  <button type="button" class="mox-shape-btn" data-act="add-shape" data-shape="line" title="Tambah garis">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5"/></svg>
+  <span>Garis</span>
+  </button>
+  </div>
             <details class="mox-details" id="ornamentDrawer">
               <summary>Ornamen Vektor &amp; Batik <i data-sbt-icon="caret-down" class="sbt-icon sbt-icon--sm"></i></summary>
               <div class="mox-details-body">
@@ -4732,9 +4945,18 @@
 
     <div class="mox-catalog-bar">
       <input type="search" id="catalogSearch" class="sbt-input" placeholder="Cari produk (mug, tenda, box, baju...)" aria-label="Cari produk">
+      <button type="button" id="btnPackOpen" class="sbt-btn-fiksiblu sbt-btn--sm mox-pack-open-btn" data-act="pack-open" title="Kelola Paket Mockup (.moxpack)">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 3 6.5v11L12 22l9-4.5v-11L12 2zm0 2.3 6.2 3.1L12 10.5 5.8 7.4 12 4.3zM5 9.2l6 3v7.6l-6-3V9.2zm8 10.6v-7.6l6-3v7.6l-6 3z"/></svg>
+        <span>Paket Mockup</span>
+        <span id="packOpenCount" class="mox-pack-count" hidden></span>
+      </button>
+      <button type="button" id="btnDeleteActivePack" class="sbt-btn-ceramic sbt-btn--sm" data-act="pack-del" title="Hapus paket yang sedang ditampilkan" hidden>
+        <i data-sbt-icon="trash" class="sbt-icon sbt-icon--sm"></i>
+        <span>Hapus Paket</span>
+      </button>
     </div>
 
-    <div class="sbt-segmented sbt-segmented--recessed mox-seg-row" id="productCats" role="group" aria-label="Kategori produk">
+    <div class="sbt-segmented sbt-segmented--recessed mox-cat-track" id="productCats" role="group" aria-label="Kategori produk">
       <button type="button" class="sbt-seg-btn is-active" data-act="cat" data-cat="all">Semua</button>
       <button type="button" class="sbt-seg-btn" data-act="cat" data-cat="drink">Gelas</button>
       <button type="button" class="sbt-seg-btn" data-act="cat" data-cat="box">Kemasan</button>
@@ -4766,6 +4988,30 @@
         <p class="mox-note">File dibuka langsung di browser ini dan tidak dikirim ke server mana pun. Model hilang saat halaman dimuat ulang.</p>
       </div>
     </div>
+  </dialog>
+
+  <dialog id="packDialog" class="sbt-modal-sheet mox-dialog mox-pack-dialog" closedby="any" aria-labelledby="packDialogTitle">
+    <div class="sbt-modal-head">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="sbt-led is-suboren"></span>
+        <div>
+          <h2 id="packDialogTitle" class="sbt-heading" style="font-size:17px;">Paket Mockup</h2>
+          <p class="mox-note" style="margin:2px 0 0;">Impor paket <strong>.moxpack</strong> premium. Paket tersimpan di browser ini.</p>
+        </div>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="sbt-icon-key is-obsidian" aria-label="Tutup">
+          <i data-sbt-icon="x" class="sbt-icon sbt-icon--sm sbt-icon-glow-white"></i>
+        </button>
+      </form>
+    </div>
+    <div class="mox-pack-tools">
+      <button type="button" class="sbt-btn-obsidian sbt-btn--sm" data-act="pick-pack">Impor Paket (.moxpack)</button>
+      <input type="file" id="packFileInput" accept=".moxpack,application/zip" hidden>
+      <span class="mox-note">Format MOXPACK v1 &middot; maks. 250 MB per paket</span>
+    </div>
+    <div id="packList" class="mox-pack-list"></div>
+    <p id="packEmpty" class="mox-pack-empty mox-note">Belum ada paket terpasang.</p>
   </dialog>
 
   <dialog id="brandMgrDialog" class="sbt-modal-sheet mox-dialog mox-brand-dlg" closedby="any" aria-labelledby="brandMgrTitle">

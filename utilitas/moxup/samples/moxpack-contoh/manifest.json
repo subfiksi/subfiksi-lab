@@ -1,0 +1,33 @@
+﻿{
+  "format": "moxpack",
+  "formatVersion": 1,
+  "id": "subfiksi-sample-pack",
+  "name": "Subfiksi Contoh Paket",
+  "version": "1.0.0",
+  "publisher": "Subfiksi Studio",
+  "author": "SUB4GE / Subfiksi Studio",
+  "description": "Paket contoh untuk menguji impor .moxpack di MOXUP. Berisi 1 model botol air (CC0).",
+  "createdAt": "2026-12-19",
+  "cover": "previews/cover.png",
+  "license": {
+    "type": "sample-license",
+    "summary": "Hanya untuk pengujian impor MOXPACK; bukan produk final. Model botol CC0 oleh Microsoft.",
+    "file": "LICENSE.txt"
+  },
+  "models": [
+    {
+      "id": "spx-sample-water-bottle",
+      "name": "Botol Air (Contoh)",
+      "cat": "drink",
+      "file": "models/water-bottle.glb",
+      "mode": "cyl",
+      "realCm": 24,
+      "finish": "steel",
+      "zones": {
+        "cap": { "v": 0.855, "label": "Tutup", "color": "#1f2328" },
+        "base": { "v": 0.43, "label": "Sarung bawah", "color": "#2b3038" }
+      },
+      "credit": "\"Water Bottle\" oleh Microsoft, CC0, via Khronos glTF Sample Assets"
+    }
+  ]
+}

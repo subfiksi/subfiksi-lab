@@ -45,6 +45,14 @@ Cara kerja penempelan desain: `design.js` menggambar seluruh desain ke satu kanv
 profil dari `analyze.js` agar gagang tidak ikut tercetak. Karena itu model gratis apa pun yang berbentuk
 tabung atau piring bisa dipakai tanpa diedit di Blender.
 
+## Paket Mockup (.moxpack)
+
+Paket model 3D premium dapat diimpor lewat tombol **Paket Mockup** di Katalog Produk 3D.
+Format paket (ZIP: `manifest.json` + `models/*.glb` + `previews/*` + `LICENSE.txt`) dijelaskan
+di `MOXPACK_SPEC.md`; codec/validator ada di `moxpack.js` dan alat authoring di
+`tools/moxpack-build.mjs`. Paket tersimpan di IndexedDB dan modelnya muncul di katalog
+grup "Paket: nama pack" (serta di kategori aslinya).
+
 ## Menambah produk
 
 1. Taruh file `.glb` di `models/` (sumbu tegak = Y, seperti standar glTF).

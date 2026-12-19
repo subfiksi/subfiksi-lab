@@ -34,6 +34,7 @@ import {
   decodeProjectFile,
   blobToDataUrl,
 } from './projectStore.js';
+import { parseMoxpack, validateManifest, MOXPACK_LIMITS } from './moxpack.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -941,9 +942,15 @@ function renderCredit(m) {
     $('#creditLic').textContent = hit[3].replace(/\s+License$/i, '');
     $('#creditSub').textContent = `${hit[2]} · ${hit[4]}`;
   } else {
+    const packEntry = (m && m.packId && typeof installedPacks !== 'undefined') ? installedPacks.get(m.packId) : null;
     $('#creditTitle').textContent = m.name;
-    $('#creditLic').textContent = 'MOXUP';
-    $('#creditSub').textContent = c.replace(/\s+dibuat oleh MOXUP$/i, '') || 'Model bawaan MOXUP';
+    if (packEntry) {
+      $('#creditLic').textContent = 'Paket';
+      $('#creditSub').textContent = `${c || packEntry.manifest.publisher} · ${packEntry.manifest.name}`;
+    } else {
+      $('#creditLic').textContent = 'MOXUP';
+      $('#creditSub').textContent = c.replace(/\s+dibuat oleh MOXUP$/i, '') || 'Model bawaan MOXUP';
+    }
   }
 }
 
@@ -1387,7 +1394,7 @@ async function restoreRecord(rec, { isProject = false } = {}) {
   const targetId = rec.productId || rec.state.product || MODELS[0].id;
   const m = MODELS.find((x) => x.id === targetId);
   if (!m) {
-    toast(`Produk "${rec.productName || targetId}" belum tersedia atau merupakan model GLB khusus yang perlu diunggah ulang.`, true);
+    toast(`Produk "${rec.productName || targetId}" belum tersedia. Jika berasal dari paket, pasang dulu Paket Mockup (.moxpack) terkait; model GLB unggahan sendiri perlu diunggah ulang.`, true);
     return false;
   }
   suppressAutoSave = true;
@@ -3214,6 +3221,388 @@ $('#glbCm').addEventListener('change', (e) => {
   if (model?.custom && cm > 0) { model.realCm = cm; changed('layers'); }
 });
 
+// ---------- Paket Mockup (.moxpack) ----------
+// Paket premium diimpor sebagai file .moxpack, disimpan di IndexedDB (metadata + Blob aset),
+// lalu modelnya didaftarkan ke MODELS dan muncul di katalog grup "Paket: <nama>".
+const installedPacks = new Map(); // id -> { record, manifest, modelIds, objectUrls, previewUrls, coverUrl }
+
+function formatPackSize(bytes) {
+  const n = Number(bytes) || 0;
+  if (n < 1024) return `${n} B`;
+  if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
+  return `${(n / 1024 / 1024).toFixed(1)} MB`;
+}
+
+function mimeForPackPath(path) {
+  if (path.endsWith('.glb')) return 'model/gltf-binary';
+  if (/\.jpe?g$/i.test(path)) return 'image/jpeg';
+  if (/\.webp$/i.test(path)) return 'image/webp';
+  if (/\.png$/i.test(path)) return 'image/png';
+  return 'text/plain;charset=utf-8';
+}
+
+function registerPackRecord(record) {
+  const manifest = record && record.manifest;
+  const res = validateManifest(manifest);
+  if (!res.ok) throw new Error(res.errors[0] || 'Manifest paket tidak valid.');
+  const files = (record && record.files) || {};
+  const modelIds = [];
+  const objectUrls = [];
+  const previewUrls = {};
+  const createdModels = [];
+  let coverUrl = null;
+
+  try {
+    const seen = new Set();
+    for (const mm of manifest.models) {
+      if (seen.has(mm.id)) throw new Error(`ID model ganda di paket: ${mm.id}`);
+      seen.add(mm.id);
+      if (MODELS.some((x) => x.id === mm.id)) {
+        throw new Error(`ID model "${mm.id}" bentrok dengan model yang sudah ada.`);
+      }
+    }
+
+    if (manifest.cover && files[manifest.cover]) {
+      coverUrl = URL.createObjectURL(files[manifest.cover]);
+      objectUrls.push(coverUrl);
+    }
+
+    for (const mm of manifest.models) {
+      const glbBlob = files[mm.file];
+      if (!glbBlob) throw new Error(`File model "${mm.file}" tidak ditemukan di paket.`);
+      const fileUrl = URL.createObjectURL(glbBlob);
+      objectUrls.push(fileUrl);
+      const m = {
+        ...mm,
+        file: fileUrl,
+        packId: manifest.id,
+        packName: manifest.name,
+        packVersion: manifest.version,
+      };
+      delete m.preview;
+      delete m.sha256;
+      createdModels.push(m);
+      modelIds.push(m.id);
+      if (mm.preview && files[mm.preview]) {
+        const prevUrl = URL.createObjectURL(files[mm.preview]);
+        objectUrls.push(prevUrl);
+        previewUrls[m.id] = prevUrl;
+      }
+    }
+
+    for (const m of createdModels) {
+      MODELS.push(m);
+      if (previewUrls[m.id]) thumbUrlMap[m.id] = previewUrls[m.id];
+    }
+
+    installedPacks.set(manifest.id, {
+      record,
+      manifest,
+      modelIds,
+      objectUrls,
+      previewUrls,
+      coverUrl,
+    });
+    return modelIds;
+  } catch (err) {
+    for (const u of objectUrls) { try { URL.revokeObjectURL(u); } catch {} }
+    throw err;
+  }
+}
+
+async function loadInstalledPacks() {
+  let records = [];
+  try {
+    records = await repo.listPacks();
+  } catch {
+    records = [];
+  }
+  for (const rec of records) {
+    try {
+      registerPackRecord(rec);
+    } catch (err) {
+      console.warn('MOXPACK: gagal memuat paket', rec && rec.id, err);
+    }
+  }
+}
+
+function renderPackCategoryButtons() {
+  const cats = $('#productCats');
+  if (!cats) return;
+  const activeCat = cats.querySelector('.is-active')?.dataset.cat || 'all';
+  for (const btn of cats.querySelectorAll('.pack-cat-btn')) btn.remove();
+  for (const [id, entry] of installedPacks) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'sbt-seg-btn pack-cat-btn';
+    btn.dataset.act = 'cat';
+    btn.dataset.cat = `pack:${id}`;
+    btn.title = `${entry.manifest.name} — ${entry.manifest.publisher}`;
+    btn.textContent = `Paket: ${entry.manifest.name}`;
+    cats.appendChild(btn);
+  }
+  const stillExists = Array.from(cats.querySelectorAll('[data-cat]')).some((b) => b.dataset.cat === activeCat);
+  const target = stillExists ? activeCat : 'all';
+  for (const btn of cats.querySelectorAll('[data-cat]')) {
+    btn.classList.toggle('is-active', btn.dataset.cat === target);
+  }
+  const countEl = $('#packOpenCount');
+  if (countEl) {
+    countEl.hidden = installedPacks.size === 0;
+    countEl.textContent = String(installedPacks.size);
+  }
+}
+
+function renderProductCatalog() {
+  const el = $('#products');
+  if (!el) return;
+  el.innerHTML = MODELS.map((m) => {
+    const id = escHtml(m.id);
+    const src = thumbUrlMap[m.id] ? ` src="${escHtml(thumbUrlMap[m.id])}"` : '';
+    return `<button type="button" data-act="product" data-id="${id}" data-cat="${escHtml(m.cat)}" data-pack="${escHtml(m.packId || '')}"><img alt="" id="thumb-${id}"${src}>${escHtml(m.name)}</button>`;
+  }).join('');
+  renderPackCategoryButtons();
+  syncActiveProductUI();
+  filterCatalogProducts();
+}
+
+function renderPackList() {
+  const list = $('#packList');
+  const empty = $('#packEmpty');
+  if (!list) return;
+  list.replaceChildren();
+  const entries = [...installedPacks.values()].sort((a, b) => (b.record.updatedAt || 0) - (a.record.updatedAt || 0));
+  if (empty) empty.hidden = entries.length > 0;
+
+  for (const entry of entries) {
+    const m = entry.manifest;
+    const item = document.createElement('div');
+    item.className = 'mox-pack-item';
+
+    const cover = document.createElement('div');
+    cover.className = 'mox-pack-cover';
+    if (entry.coverUrl) {
+      const img = document.createElement('img');
+      img.alt = '';
+      img.src = entry.coverUrl;
+      cover.appendChild(img);
+    } else {
+      cover.textContent = 'MOXUP';
+    }
+
+    const info = document.createElement('div');
+    info.className = 'mox-pack-info';
+    const name = document.createElement('div');
+    name.className = 'mox-pack-name';
+    name.textContent = m.name;
+    name.title = m.name;
+    const meta = document.createElement('div');
+    meta.className = 'mox-pack-meta';
+    meta.textContent = `v${m.version} · ${m.publisher} · ${entry.modelIds.length} model · ${formatPackSize(entry.record.sizeBytes || 0)}`;
+    const lic = document.createElement('div');
+    lic.className = 'mox-pack-lic';
+    lic.textContent = (m.license && (m.license.summary || m.license.type)) || '';
+    info.append(name, meta, lic);
+
+    const actions = document.createElement('div');
+    actions.className = 'mox-pack-actions';
+    const showBtn = document.createElement('button');
+    showBtn.type = 'button';
+    showBtn.className = 'sbt-btn-ceramic sbt-btn--sm';
+    showBtn.dataset.act = 'pack-show';
+    showBtn.dataset.packId = m.id;
+    showBtn.textContent = 'Lihat';
+    const delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'sbt-btn-ceramic sbt-btn--sm';
+    delBtn.dataset.act = 'pack-del';
+    delBtn.dataset.packId = m.id;
+    delBtn.title = `Hapus paket ${m.name}`;
+    delBtn.setAttribute('aria-label', `Hapus paket ${m.name}`);
+    delBtn.innerHTML = `${icon('trash')}<span>Hapus</span>`;
+    actions.append(showBtn, delBtn);
+
+    item.append(cover, info, actions);
+    list.appendChild(item);
+  }
+}
+
+async function unregisterPack(packId, { deleteStorage = true, silent = false } = {}) {
+  const entry = installedPacks.get(packId);
+  if (!entry) return;
+  const currentWasPack = Boolean(model && model.packId === packId);
+  const ids = new Set(entry.modelIds);
+  for (const id of entry.modelIds) {
+    delete thumbUrlMap[id];
+    stage.forget(id);
+  }
+  for (let i = MODELS.length - 1; i >= 0; i--) {
+    if (ids.has(MODELS[i].id)) MODELS.splice(i, 1);
+  }
+  for (const u of entry.objectUrls) { try { URL.revokeObjectURL(u); } catch {} }
+  installedPacks.delete(packId);
+  if (deleteStorage) {
+    await repo.deletePack(packId).catch(() => {});
+  }
+  if (currentWasPack) {
+    const fallback = MODELS.find((x) => !x.packId && !x.custom) || MODELS[0];
+    if (fallback) await setProduct(fallback.id, { remap: false }).catch(() => {});
+  }
+  renderProductCatalog();
+  if ($('#packDialog')?.open) renderPackList();
+  if (!silent) toast(`Paket "${entry.manifest.name}" dihapus.`);
+}
+
+async function importPackFile(file) {
+  if (!file) return;
+  let parsed;
+  try {
+    const buf = await file.arrayBuffer();
+    parsed = await parseMoxpack(new Uint8Array(buf));
+  } catch (err) {
+    const list = (err && err.details && Array.isArray(err.details.errors)) ? err.details.errors : [err?.message || 'Format tidak valid'];
+    toast(`Paket tidak valid: ${list.slice(0, 2).join(' ')}`, true);
+    return;
+  }
+
+  const manifest = parsed.manifest;
+  const oldEntry = installedPacks.get(manifest.id) || null;
+  const dbExisting = oldEntry ? oldEntry.record : await repo.getPack(manifest.id).catch(() => null);
+  if (dbExisting) {
+    const ok = await window.SubtilsUI.confirm({
+      title: 'Perbarui paket ini?',
+      message: `Paket "${manifest.name}" sudah terpasang. Ganti dengan versi ${manifest.version}?`,
+      confirmText: 'Perbarui',
+      cancelText: 'Batal',
+    });
+    if (!ok) return;
+  }
+
+  const oldModelIds = new Set(oldEntry ? oldEntry.modelIds : []);
+  const collisions = manifest.models.filter((m) => MODELS.some((x) => x.id === m.id && !oldModelIds.has(x.id)));
+  if (collisions.length) {
+    toast(`Gagal: ID model bentrok dengan model lain (${collisions[0].id}).`, true);
+    return;
+  }
+
+  const filesBlob = {};
+  let sizeBytes = 0;
+  for (const [path, bytes] of parsed.files.entries()) {
+    filesBlob[path] = new Blob([bytes], { type: mimeForPackPath(path) });
+    sizeBytes += bytes.length;
+  }
+  const record = {
+    id: manifest.id,
+    manifest,
+    files: filesBlob,
+    sizeBytes,
+    installedAt: (oldEntry && oldEntry.record.installedAt) || Date.now(),
+  };
+
+  let savedRecord;
+  try {
+    savedRecord = (await repo.savePack(record)) || record;
+  } catch (err) {
+    toast('Gagal menyimpan paket di browser (penyimpanan penuh/tidak tersedia).', true);
+    return;
+  }
+
+  if (oldEntry) {
+    await unregisterPack(manifest.id, { deleteStorage: false, silent: true });
+  }
+
+  try {
+    registerPackRecord(savedRecord);
+  } catch (err) {
+    if (oldEntry) {
+      await repo.savePack(oldEntry.record).catch(() => {});
+      try { registerPackRecord(oldEntry.record); } catch {}
+    } else {
+      await repo.deletePack(manifest.id).catch(() => {});
+    }
+    renderProductCatalog();
+    toast(`Gagal mengaktifkan paket: ${err.message}`, true);
+    return;
+  }
+
+  renderProductCatalog();
+  if ($('#packDialog')?.open) renderPackList();
+
+  // Arahkan katalog ke grup paket baru & siapkan thumbnail model
+  const targetCat = `pack:${manifest.id}`;
+  const cats = $('#productCats');
+  if (cats) {
+    for (const btn of $$('#productCats [data-cat]')) btn.classList.toggle('is-active', btn.dataset.cat === targetCat);
+  }
+  filterCatalogProducts();
+  const packModels = MODELS.filter((m) => m.packId === manifest.id);
+  for (const m of packModels) {
+    if (!thumbUrlMap[m.id]) refreshThumb(m);
+  }
+  syncActiveProductUI();
+  toast(`Paket "${manifest.name}" v${manifest.version} terpasang: ${packModels.length} model ditambahkan.`);
+}
+
+$('#packFileInput')?.addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  e.target.value = '';
+  if (file) importPackFile(file);
+});
+
+Object.assign(ACTIONS, {
+  'pack-open': () => {
+    renderPackList();
+    const dlg = $('#packDialog');
+    if (dlg && !dlg.open) dlg.showModal();
+  },
+  'pick-pack': () => $('#packFileInput')?.click(),
+  'pack-show': (b) => {
+    const id = b.dataset.packId;
+    const dlg = $('#packDialog');
+    if (dlg?.open) dlg.close();
+    const cats = $('#productCats');
+    if (cats) {
+      for (const btn of $$('#productCats [data-cat]')) btn.classList.toggle('is-active', btn.dataset.cat === `pack:${id}`);
+    }
+    filterCatalogProducts();
+    const catDlg = $('#productCatalogDialog');
+    if (catDlg && !catDlg.open) catDlg.showModal();
+  },
+  'pack-del': async (b) => {
+    const id = b.dataset.packId;
+    const entry = installedPacks.get(id);
+    if (!entry) return;
+    const recordBackup = entry.record;
+    const packName = entry.manifest.name;
+    await unregisterPack(id, { deleteStorage: true, silent: true });
+    toast(`Paket "${packName}" dihapus.`, false, null, null, {
+      label: 'Urungkan',
+      onClick: async () => {
+        if (installedPacks.has(id)) return;
+        const collisions = (recordBackup.manifest.models || []).filter((m) => MODELS.some((x) => x.id === m.id));
+        if (collisions.length) {
+          toast(`Tidak bisa mengurungkan: ID model bentrok (${collisions[0].id}).`, true);
+          return;
+        }
+        try {
+          const saved = (await repo.savePack(recordBackup)) || recordBackup;
+          registerPackRecord(saved);
+          renderProductCatalog();
+          if ($('#packDialog')?.open) renderPackList();
+          const restored = MODELS.filter((m) => m.packId === id);
+          for (const m of restored) {
+            if (!thumbUrlMap[m.id]) refreshThumb(m);
+          }
+          syncActiveProductUI();
+          toast(`Paket "${packName}" dikembalikan.`);
+        } catch (err) {
+          toast(`Gagal mengurungkan: ${err.message}`, true);
+        }
+      },
+    });
+  },
+});
+
 // ---------- dragging the design on the product ----------
 let drag = null, downAt = null;
 
@@ -3857,26 +4246,45 @@ function syncActiveProductUI() {
 
 function filterCatalogProducts() {
   const activeCat = $('#productCats .is-active')?.dataset.cat || 'all';
+  const packId = activeCat.startsWith('pack:') ? activeCat.slice(5) : null;
   const q = ($('#catalogSearch')?.value || '').trim().toLowerCase();
   let visibleCount = 0;
   for (const p of $$('#products button')) {
-    const catOk = activeCat === 'all' || p.dataset.cat === activeCat;
+    const catOk = activeCat === 'all' || (packId ? p.dataset.pack === packId : p.dataset.cat === activeCat);
     const textOk = !q || p.textContent.toLowerCase().includes(q);
     p.hidden = !(catOk && textOk);
     if (!p.hidden) visibleCount++;
   }
   const glbCard = $('#customGlbCard');
   if (glbCard) glbCard.hidden = activeCat !== 'custom';
+  const activePack = packId && typeof installedPacks !== 'undefined' ? installedPacks.get(packId) : null;
+  const delActiveBtn = $('#btnDeleteActivePack');
+  if (delActiveBtn) {
+    delActiveBtn.hidden = !packId;
+    if (packId) {
+      delActiveBtn.dataset.packId = packId;
+      delActiveBtn.title = `Hapus paket ${activePack?.manifest.name || packId}`;
+      delActiveBtn.setAttribute('aria-label', delActiveBtn.title);
+    } else {
+      delete delActiveBtn.dataset.packId;
+    }
+  }
   const meta = $('#catalogMeta');
   if (meta) {
-    meta.textContent = activeCat === 'custom'
-      ? 'Unggah file .glb dari komputer untuk dijadikan produk mockup.'
-      : `${visibleCount} dari ${MODELS.length} produk ditampilkan.`;
+    if (packId) {
+      meta.textContent = activePack
+        ? `${visibleCount} model dari paket "${activePack.manifest.name}" v${activePack.manifest.version}.`
+        : `${visibleCount} model ditampilkan.`;
+    } else {
+      meta.textContent = activeCat === 'custom'
+        ? 'Unggah file .glb dari komputer untuk dijadikan produk mockup.'
+        : `${visibleCount} dari ${MODELS.length} produk ditampilkan.`;
+    }
   }
 }
 
 function buildLists() {
-  $('#products').innerHTML = MODELS.map((m) => `<button type="button" data-act="product" data-id="${m.id}" data-cat="${m.cat}"><img alt="" id="thumb-${m.id}">${m.name}</button>`).join('');
+  if (typeof renderProductCatalog === 'function') renderProductCatalog();
   $('#catalogSearch')?.addEventListener('input', () => filterCatalogProducts());
   syncActiveProductUI();
   filterCatalogProducts();
@@ -4110,6 +4518,7 @@ function buildLists() {
 }
 
 async function start() {
+  await loadInstalledPacks();
   buildLists();
   upgradeSliders();
   layoutFrame();
@@ -4162,6 +4571,7 @@ async function start() {
   // pictures for the product list, once the first product is on screen
   stage.thumbnails(MODELS).then((urls) => {
     for (const [id, url] of Object.entries(urls)) {
+      if (thumbUrlMap[id]) continue; // preview dari paket tetap dipakai
       thumbUrlMap[id] = url;
       const img = $('#thumb-' + id);
       if (img) img.src = url;

@@ -1,8 +1,8 @@
 // Local IndexedDB storage & portable .moxup project serialization (zero dependencies).
 
 const DB_NAME = 'moxup-studio-db';
-const DB_VERSION = 2;
-const STORES = ['drafts', 'projects', 'meta', 'components'];
+const DB_VERSION = 3;
+const STORES = ['drafts', 'projects', 'meta', 'components', 'packs'];
 
 const cloneJson = (v) => JSON.parse(JSON.stringify(v));
 
@@ -213,8 +213,9 @@ function createIdbDriver() {
         if (!db.objectStoreNames.contains('drafts')) db.createObjectStore('drafts', { keyPath: 'productId' });
         if (!db.objectStoreNames.contains('projects')) db.createObjectStore('projects', { keyPath: 'id' });
         if (!db.objectStoreNames.contains('meta')) db.createObjectStore('meta', { keyPath: 'key' });
-        if (!db.objectStoreNames.contains('components')) db.createObjectStore('components', { keyPath: 'id' });
-      };
+      if (!db.objectStoreNames.contains('components')) db.createObjectStore('components', { keyPath: 'id' });
+      if (!db.objectStoreNames.contains('packs')) db.createObjectStore('packs', { keyPath: 'id' });
+    };
       req.onsuccess = () => resolve(req.result);
       req.onerror = () => reject(req.error);
     });
@@ -245,7 +246,7 @@ function createIdbDriver() {
 
 export function createMemoryDriver() {
   const stores = Object.fromEntries(STORES.map((s) => [s, new Map()]));
-  const keyOf = (s, v) => (s === 'drafts' ? v.productId : (s === 'projects' || s === 'components') ? v.id : v.key);
+  const keyOf = (s, v) => (s === 'drafts' ? v.productId : (s === 'projects' || s === 'components' || s === 'packs') ? v.id : v.key);
   return {
     get: async (s, k) => stores[s]?.get(k),
     put: async (s, v) => { stores[s]?.set(keyOf(s, v), v); return keyOf(s, v); },
@@ -338,6 +339,29 @@ export function createProjectRepo(driver = createIdbDriver()) {
     },
     async deleteComponent(id) {
       await driver.del('components', id);
+    },
+
+    // Paket mockup (.moxpack) terpasang — metadata + Blob aset
+    async savePack(pack) {
+      if (!pack?.id) return null;
+      const now = Date.now();
+      const rec = {
+        ...pack,
+        id: String(pack.id),
+        installedAt: Number(pack.installedAt) || now,
+        updatedAt: now,
+      };
+      await driver.put('packs', rec);
+      return rec;
+    },
+    async getPack(id) {
+      return (await driver.get('packs', id)) || null;
+    },
+    async listPacks() {
+      return (await driver.getAll('packs')).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+    },
+    async deletePack(id) {
+      await driver.del('packs', id);
     },
   };
 }
